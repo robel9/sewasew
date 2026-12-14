@@ -21,13 +21,13 @@ Built:
 - Multi-currency display from one USD base price (`src/lib/currency.ts`). Rates are fixed placeholders.
 - Payment as a swappable module (`src/lib/payments/`): Chapa when `CHAPA_SECRET_KEY` is set, otherwise a demo provider that completes the order locally.
 - Gemini chat assistant (`/api/chat`): server-side key, grounded in the catalogue and policies, English / Amharic / Afaan Oromoo selector, handoff links to WhatsApp, Telegram and email, simple rate limit. Without `GEMINI_API_KEY` it answers from a small built-in FAQ.
-- Admin preview (`/admin`): products, collections and orders placed in this browser.
+- Admin preview (`/admin`, password from `ADMIN_PASSWORD`): read-only dashboard, orders, products, collections, discounts, shipping zones and assistant chat logs.
 
 Left for Phase 3 proper (needs decisions or accounts from Sewasew):
 - Commerce engine and PostgreSQL (proposal recommends an open-source headless engine such as Medusa). The catalogue lives behind `src/lib/catalog.ts` so it can be swapped for API calls.
 - Real customer accounts and hardened admin login.
 - Transactional email (order confirmation, shipping, abandoned cart).
 - Chapa webhook verification against a live test account.
-- Chat logs and FAQ editing in admin.
+- Editing in admin (products, FAQ, assistant content); bulk import; sales reports.
 - Newsletter and contact forms show a confirmation but do not send anywhere yet (needs the email service).
 - Orders, chat logs and the rate limiter live in server memory and reset on restart.
