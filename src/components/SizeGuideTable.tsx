@@ -29,7 +29,7 @@ export default function SizeGuideTable({ kids = false }: { kids?: boolean }) {
           </table>
         )}
       </div>
-      <h4 style={{ margin: "20px 0 8px" }}>How to measure</h4>
+      <h2 className="h-label" style={{ margin: "20px 0 8px" }}>How to measure</h2>
       <ul className="muted small" style={{ paddingLeft: 18, margin: 0 }}>
         <li><b>Bust / chest:</b> around the fullest part, tape level under the arms.</li>
         <li><b>Waist:</b> around the narrowest part of your natural waist.</li>

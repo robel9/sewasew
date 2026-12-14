@@ -103,11 +103,11 @@ export default function Header() {
 
   return (
     <>
-      <div className={`masthead ${home ? "home" : ""} ${solid ? "solid" : ""} ${scrolled ? "scrolled" : ""}`}>
+      <header className={`masthead ${home ? "home" : ""} ${solid ? "solid" : ""} ${scrolled ? "scrolled" : ""}`}>
         <div className="announce">
           Free worldwide shipping over {formatPrice(250, currency)} · Handwoven in Addis Ababa · Duties shown before you pay
         </div>
-        <header className="header" onMouseLeave={leave}>
+        <div className="header" onMouseLeave={leave}>
           <div className="container header-top">
             <div className="header-left">
               <button className="icon-btn mobile-only" aria-label="Open menu" onClick={() => setMobile(true)}><MenuIcon /></button>
@@ -234,8 +234,8 @@ export default function Header() {
               </div>
             </div>
           )}
-        </header>
-      </div>
+        </div>
+      </header>
 
       {mobile && (
         <>

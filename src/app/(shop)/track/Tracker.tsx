@@ -45,7 +45,7 @@ export default function Tracker() {
           </form>
           {mine.length > 0 && (
             <div style={{ marginTop: 40 }}>
-              <h4>Your recent orders & designs</h4>
+              <h2 className="h-label">Your recent orders & designs</h2>
               <div style={{ display: "grid", gap: 2 }}>
                 {mine.map((x) => (
                   <Link key={x.number} href={`/track?order=${x.number}&email=${encodeURIComponent(x.email)}`} className="sum-row" style={{ padding: "10px 0", borderBottom: "1px solid var(--line)" }}>
@@ -62,7 +62,7 @@ export default function Tracker() {
           {!ready && searched && <div className="panel">Looking up your order…</div>}
           {ready && searched && !found && (
             <div className="panel">
-              <h3>We could not find that order here</h3>
+              <h2 style={{ fontSize: 22 }}>We could not find that order here</h2>
               <p className="muted">Check the number and email. Orders are saved on the device and browser they were placed on (we have no shared database yet), so open this page there, or ask us on WhatsApp.</p>
               <a className="btn btn-sm" href={whatsappWith(`Hello Sewasew, can you tell me the status of order ${qOrder}?`)} target="_blank" rel="noreferrer">Ask on WhatsApp</a>
             </div>
@@ -110,7 +110,7 @@ export default function Tracker() {
           )}
           {!searched && (
             <div className="panel" style={{ padding: 32 }}>
-              <h4>How tracking works</h4>
+              <h2 className="h-label">How tracking works</h2>
               <ol className="small muted" style={{ paddingLeft: 18, lineHeight: 2, margin: 0 }}>
                 <li>Order placed, and payment confirmed.</li>
                 <li>Prepared, pressed and packed in our Addis Ababa studio.</li>

@@ -66,7 +66,7 @@ export default function StoryPage() {
 
       <section className="motto-band">
         <span className="eyebrow">Wear the story</span>
-        <p className="motto">{BRAND.motto}</p>
+        <h2 className="motto">{BRAND.motto}</h2>
         <div className="cta-row" style={{ justifyContent: "center" }}>
           <Link href="/collections/all" className="btn">Shop all</Link>
           <Link href="/design" className="btn btn-outline">Design your own</Link>

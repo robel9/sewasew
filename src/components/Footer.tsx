@@ -11,7 +11,7 @@ export default function Footer() {
       <div className="container" style={{ paddingTop: 56 }}>
         <div className="footer-grid">
           <div>
-            <h4>Sewasew Design</h4>
+            <h2 className="h-label">Sewasew Design</h2>
             <p style={{ maxWidth: 300 }}>Ethiopian clothing, handwoven and embroidered by artisans in {BRAND.city}, shipped worldwide.</p>
             <div className="social">
               <a href={CONTACT.whatsapp} target="_blank" rel="noreferrer" aria-label="Chat with Sewasew on WhatsApp"><WhatsAppIcon size={15} /> WhatsApp</a>
@@ -19,7 +19,7 @@ export default function Footer() {
             </div>
           </div>
           <div>
-            <h4>Shop</h4>
+            <h2 className="h-label">Shop</h2>
             <Link href="/collections/women">Women</Link>
             <Link href="/collections/men">Men</Link>
             <Link href="/collections/kids">Kids</Link>
@@ -28,7 +28,7 @@ export default function Footer() {
             <Link href="/collections/sale">Sale</Link>
           </div>
           <div>
-            <h4>The house</h4>
+            <h2 className="h-label">The house</h2>
             <Link href="/about">About Sewasew</Link>
             <Link href="/story">Our story</Link>
             <Link href="/design">Design your own</Link>
@@ -37,7 +37,7 @@ export default function Footer() {
             <Link href="/appointments">Made to measure</Link>
           </div>
           <div>
-            <h4>Help</h4>
+            <h2 className="h-label">Help</h2>
             <Link href="/track">Track your order</Link>
             <Link href="/size-guide">Size guide</Link>
             <Link href="/shipping-returns">Shipping & returns</Link>
@@ -45,7 +45,7 @@ export default function Footer() {
             <Link href="/contact">Contact us</Link>
           </div>
           <div>
-            <h4>Account</h4>
+            <h2 className="h-label">Account</h2>
             <Link href="/sign-in">Sign in</Link>
             <Link href="/account">My account</Link>
             <Link href="/account?tab=wishlist">Wishlist</Link>

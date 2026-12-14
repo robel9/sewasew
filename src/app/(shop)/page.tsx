@@ -26,7 +26,7 @@ export default function Home() {
 
       <section className="motto-band">
         <span className="eyebrow">Sewasew Design · {BRAND.city}</span>
-        <p className="motto">{BRAND.motto}</p>
+        <h2 className="motto">{BRAND.motto}</h2>
         <p>{BRAND.mottoSub}</p>
         <div className="cta-row" style={{ justifyContent: "center" }}>
           <Link href="/design" className="btn">Design your own</Link>

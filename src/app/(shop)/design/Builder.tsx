@@ -129,7 +129,7 @@ export default function Builder() {
               <Link className="btn btn-outline" href={`/track?order=${sent.number}&email=${encodeURIComponent(sent.email)}`}>Track this design</Link>
             </div>
             <hr className="rule" />
-            <h4>What happens next</h4>
+            <h2 className="h-label">What happens next</h2>
             <ol className="small muted" style={{ paddingLeft: 18, lineHeight: 2 }}>
               <li>Our atelier checks your design and measurements.</li>
               <li>You receive a quote and accept it in your account.</li>
@@ -269,7 +269,7 @@ export default function Builder() {
                 </div>
                 <div className="field"><label htmlFor="d-notes">Notes for the atelier · optional</label><textarea id="d-notes" className="textarea" maxLength={800} placeholder="Neckline, length, a photo you can share on WhatsApp, matching pieces for family…" value={c.notes} onChange={setC("notes")} /></div>
                 <hr className="rule" />
-                <h4>Where should we send your quote?</h4>
+                <h2 className="h-label">Where should we send your quote?</h2>
                 <div className="row">
                   <div className="field"><label htmlFor="d-name">Full name</label><input id="d-name" className="input" autoComplete="name" value={c.name} onChange={setC("name")} /></div>
                   <div className="field"><label htmlFor="d-email">Email</label><input id="d-email" type="email" className="input" autoComplete="email" value={c.email} onChange={setC("email")} /></div>

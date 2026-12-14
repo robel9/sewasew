@@ -119,7 +119,7 @@ export default function ChatWidget() {
           </form>
         </div>
       )}
-      <div className="fab-stack">
+      <aside className="fab-stack" aria-label="Chat with Sewasew">
         {!open && (
           <>
             <a className="fab-round tg" href={CONTACT.telegram} target="_blank" rel="noreferrer" aria-label="Chat with Sewasew on Telegram">
@@ -133,7 +133,7 @@ export default function ChatWidget() {
         <button className="chat-fab" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-label={open ? "Close the assistant" : t.open}>
           {open ? <CloseIcon size={18} /> : <ChatIcon size={18} />} <span className="fab-label">{open ? "Close" : t.open}</span>
         </button>
-      </div>
+      </aside>
     </>
   );
 }

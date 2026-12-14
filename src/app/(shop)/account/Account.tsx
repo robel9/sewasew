@@ -95,7 +95,7 @@ function Overview({ orders, designs, wishCount, go }: { orders: ShopOrder[]; des
       )}
       <div className="grid-2" style={{ alignItems: "start" }}>
         <div className="panel">
-          <h4>Latest order</h4>
+          <h2 className="h-label">Latest order</h2>
           {last ? (
             <>
               <p style={{ margin: "0 0 14px" }}><b>{last.number}</b> · {fmtDate(last.createdAt)} · <StatusPill status={last.status} /></p>
@@ -107,7 +107,7 @@ function Overview({ orders, designs, wishCount, go }: { orders: ShopOrder[]; des
           )}
         </div>
         <div className="panel">
-          <h4>Design your own</h4>
+          <h2 className="h-label">Design your own</h2>
           <p className="muted">Choose the garment, colour, tibeb and embroidery, add your measurements, and our atelier sends you a quote.</p>
           <Link href="/design" className="btn btn-sm">Start a design</Link>
         </div>
@@ -126,7 +126,7 @@ function Orders({ orders }: { orders: ShopOrder[] }) {
           <div className="order-card">
             <div className="thumb"><LineThumb productId={o.items[0]?.productId ?? "giftcard"} colour={o.items[0]?.colour ?? ""} /></div>
             <div>
-              <h3>{o.number}</h3>
+              <h2>{o.number}</h2>
               <div className="small muted">{fmtDate(o.createdAt)} · {o.items.reduce((s, i) => s + i.qty, 0)} item(s) · {formatPrice(o.totals.total, o.currency)}</div>
               <div className="small" style={{ marginTop: 6 }}>{o.items.map((i) => `${i.qty} × ${i.name}`).join(", ")}</div>
               <div style={{ display: "flex", gap: 6, marginTop: 10, flexWrap: "wrap" }}><StatusPill status={o.status} /><PaymentPill payment={o.payment} /></div>
@@ -158,7 +158,7 @@ function Designs({ designs }: { designs: DesignRequest[] }) {
         <div key={d.number} className="order-card" style={{ gridTemplateColumns: "120px 1fr auto" }}>
           <div className="thumb"><DesignArt spec={d.spec} /></div>
           <div>
-            <h3>{d.number}</h3>
+            <h2>{d.number}</h2>
             <div className="small muted">Sent {fmtDate(d.createdAt)} · {d.occasion}{d.neededBy ? ` · needed by ${fmtDate(d.neededBy)}` : ""}</div>
             <p className="small" style={{ margin: "8px 0" }}>{describe(d.spec)}</p>
             <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginBottom: 10 }}><StatusPill status={d.status} /></div>
@@ -199,7 +199,7 @@ function Profile() {
   return (
     <div className="grid-2" style={{ alignItems: "start" }}>
       <form className="panel" onSubmit={(e) => { e.preventDefault(); updateProfile({ name: p.name, phone: p.phone, address: { line1: p.line1, city: p.city, postal: p.postal, country: p.country } }); showToast("Profile saved"); }}>
-        <h4>Details & delivery address</h4>
+        <h2 className="h-label">Details & delivery address</h2>
         <div className="field"><label htmlFor="p-name">Full name</label><input id="p-name" className="input" value={p.name} onChange={set("name")} required /></div>
         <div className="field"><label htmlFor="p-email">Email</label><input id="p-email" className="input" value={user.email} disabled /></div>
         <div className="field"><label htmlFor="p-phone">Phone or WhatsApp</label><input id="p-phone" className="input" value={p.phone} onChange={set("phone")} /></div>
@@ -220,7 +220,7 @@ function Profile() {
         setPwMsg(err ? { ok: false, text: err } : { ok: true, text: "Password changed." });
         if (!err) setPw({ current: "", next: "" });
       }}>
-        <h4>Change password</h4>
+        <h2 className="h-label">Change password</h2>
         <div className="field"><label htmlFor="pw-cur">Current password</label><input id="pw-cur" type="password" className="input" autoComplete="current-password" value={pw.current} onChange={(e) => setPw({ ...pw, current: e.target.value })} required /></div>
         <div className="field"><label htmlFor="pw-new">New password</label><input id="pw-new" type="password" className="input" autoComplete="new-password" minLength={8} value={pw.next} onChange={(e) => setPw({ ...pw, next: e.target.value })} required /></div>
         {pwMsg && <p className={`notice ${pwMsg.ok ? "green" : "red"}`}>{pwMsg.text}</p>}

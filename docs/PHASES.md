@@ -9,7 +9,7 @@ Each phase ends with a review; Sewasew's sign-off opens the next one.
 | 2 | UX and visual design | Designs for home, collection, product, shop the look, cart, checkout (desktop and mobile) | Done: design tokens in `src/app/globals.css`, style guide in `docs/phase-2-design.md`, live page at `/style-guide` |
 | 3 | Development | Storefront, commerce engine, admin, payment, shipping, email, Gemini assistant | Storefront, cart, checkout, Chapa module, Gemini assistant, accounts with roles, admin dashboard, design-your-own builder and delivery tracker built (browser storage). Database, server auth and email still to do (see below) |
 | 4 | Content and products | First product batch, story pages | Waiting on Sewasew photography and copy. Placeholder catalogue in `src/lib/catalog.ts` |
-| 5 | Testing and refinement | Devices, test payments, chatbot language review, speed, security | Not started: needs Chapa test account and native Amharic / Afaan Oromoo reviewers |
+| 5 | Testing and refinement | Devices, test payments, chatbot language review, speed, security | Automated pass done (14 Dec 2026): all 111 internal pages load, browser tests on desktop and phone pass, Lighthouse 90–99 performance and 100 accessibility / best practices / SEO on key pages, security headers set. Still needs a Chapa test account, real-device checks and native Amharic / Afaan Oromoo reviewers |
 | 6 | Launch | Domain, hosting, monitoring, training | Not started |
 | 7 | Post-launch support | 30 days of fixes | Not started |
 

@@ -39,8 +39,8 @@ export default function ProductCard({ p, initialColour }: { p: Product; initialC
       </div>
       <div className="swatches" role="radiogroup" aria-label="Colour">
         {p.colours.map((x, i) => (
-          <button key={x.name} role="radio" aria-checked={i === ci} aria-label={x.name} title={x.name} className={i === ci ? "on" : ""} style={{ background: x.hex }} onClick={() => setCi(i)}>
-            <i style={{ background: x.band }} />
+          <button key={x.name} role="radio" aria-checked={i === ci} aria-label={x.name} title={x.name} className={i === ci ? "on" : ""} onClick={() => setCi(i)}>
+            <span className="sw" style={{ background: x.hex }}><i style={{ background: x.band }} /></span>
           </button>
         ))}
       </div>
