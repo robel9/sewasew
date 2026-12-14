@@ -2,6 +2,9 @@
    Warm, editorial, unhurried. One deep accent colour for actions,
    serif headlines over a clean sans-serif for interface text. */
 :root {
+  --font-cormorant: "Cormorant Garamond";
+  --font-inter: "Inter";
+  --font-ethiopic-face: "Noto Sans Ethiopic";
   --ivory: #faf6ef;
   --paper: #f3ece0;
   --sand: #e8dcc8;
