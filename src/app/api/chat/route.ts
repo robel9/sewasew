@@ -2,7 +2,6 @@ import { NextResponse } from "next/server";
 import { looks, products, searchProducts } from "@/lib/catalog";
 import { FAQ, policyText } from "@/lib/policies";
 import { clientIp, limited } from "@/lib/ratelimit";
-import { logChat } from "@/lib/chatlog";
 
 type Lang = "en" | "am" | "om";
 const LANG_NAME: Record<Lang, string> = { en: "English", am: "Amharic (አማርኛ, Ge'ez script)", om: "Afaan Oromoo (Latin script, Qubee)" };
@@ -74,7 +73,6 @@ export async function POST(req: Request) {
 
   const key = process.env.GEMINI_API_KEY;
   const reply = (text: string, source: string) => {
-    logChat({ at: new Date().toISOString(), lang, source, question: last.text, answer: text });
     return NextResponse.json({ reply: text, source });
   };
   if (!key) return reply(fallback(last.text, lang), "fallback");

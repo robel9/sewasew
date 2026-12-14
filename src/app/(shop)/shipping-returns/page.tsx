@@ -2,7 +2,7 @@ import { shippingZones } from "@/lib/commerce";
 export const metadata = { title: "Shipping & returns" };
 export default function Page() {
   return (
-    <div className="container" style={{ maxWidth: 820, padding: "48px 24px 72px" }}>
+    <div className="container" style={{ maxWidth: 820, paddingBlock: "48px 72px" }}>
       <h1>Shipping & returns</h1>
       <p className="muted">Draft for Sewasew to approve. Orders ship from Addis Ababa within 2 working days with a tracked courier.</p>
       <div className="panel" style={{ margin: "24px 0" }}>

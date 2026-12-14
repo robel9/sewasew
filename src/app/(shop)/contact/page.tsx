@@ -3,7 +3,7 @@ import { CONTACT } from "@/lib/policies";
 export const metadata = { title: "Contact" };
 export default function Page() {
   return (
-    <div className="container grid-2" style={{ padding: "48px 24px 72px" }}>
+    <div className="container grid-2" style={{ paddingBlock: "48px 72px" }}>
       <div>
         <h1>Talk to us</h1>
         <p className="muted">Fastest on WhatsApp or Telegram. We reply in English and Amharic.</p>

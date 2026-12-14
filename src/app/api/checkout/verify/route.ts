@@ -1,22 +1,15 @@
 import { NextResponse } from "next/server";
-import { getOrder, saveOrder } from "@/lib/orders";
+import { REF_RE } from "@/lib/orders";
 import { paymentProvider } from "@/lib/payments";
-import { getProductById } from "@/lib/catalog";
+import { clientIp, limited } from "@/lib/ratelimit";
 
-// Called by the success page and by Chapa's callback. Status always comes from
-// the provider, never from query parameters.
+// Called by the success page and by Chapa's callback. The payment status
+// always comes from the provider, never from query parameters or the browser.
 export async function GET(req: Request) {
+  if (limited(`verify:${clientIp(req)}`, 30, 60_000)) return NextResponse.json({ error: "Too many requests" }, { status: 429 });
   const ref = new URL(req.url).searchParams.get("ref") ?? "";
-  const order = getOrder(ref);
-  if (!order) return NextResponse.json({ error: "Order not found" }, { status: 404 });
-  if (order.status === "pending") {
-    const s = await paymentProvider().verify(ref);
-    if (s !== "pending") saveOrder({ ...order, status: s });
-  }
-  const o = getOrder(ref)!;
-  return NextResponse.json({
-    ref: o.ref, status: o.status, email: o.email, total: o.totals.total, currency: o.currency, country: o.address.country,
-    provider: o.provider, createdAt: o.createdAt,
-    items: o.lines.map((l) => ({ name: l.productId === "giftcard" ? `Gift card ($${l.giftCardAmount})` : getProductById(l.productId)?.name ?? "Item", qty: l.qty, size: l.size, colour: l.colour })),
-  });
+  if (!REF_RE.test(ref)) return NextResponse.json({ error: "Unknown order reference" }, { status: 400 });
+  const provider = paymentProvider();
+  const payment = await provider.verify(ref);
+  return NextResponse.json({ ref, payment, provider: provider.id });
 }

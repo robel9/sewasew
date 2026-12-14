@@ -7,5 +7,5 @@ export function generateStaticParams() { return Object.keys(PAGES).map((page) =>
 export default async function Page({ params }: { params: Promise<{ page: string }> }) {
   const p = PAGES[(await params).page];
   if (!p) notFound();
-  return <div className="container" style={{ maxWidth: 760, padding: "48px 24px 72px" }}><h1>{p.title}</h1>{p.body.map((b) => <p key={b}>{b}</p>)}</div>;
+  return <div className="container" style={{ maxWidth: 760, paddingBlock: "48px 72px" }}><h1>{p.title}</h1>{p.body.map((b) => <p key={b}>{b}</p>)}</div>;
 }

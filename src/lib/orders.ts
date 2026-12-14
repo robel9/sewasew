@@ -1,5 +1,7 @@
-// Server-side order store. In-memory for the staging build; Phase 3's
-// commerce engine replaces this with PostgreSQL-backed orders.
+// The order the server builds from trusted catalogue prices before a payment
+// starts. There is no database yet: the server does not keep it. It is sent
+// back to the browser, which stores it (see src/lib/store.tsx), and the
+// payment status is always re-checked with the provider by reference.
 import "server-only";
 import type { CartLine, CurrencyCode } from "./commerce";
 
@@ -19,13 +21,8 @@ export interface Order {
   note: string;
   method: string;
   provider: string;
-  status: "pending" | "paid" | "failed" | "cod";
+  status: "pending" | "cod";
 }
 
-const g = globalThis as unknown as { __orders?: Map<string, Order> };
-const store = (g.__orders ??= new Map<string, Order>());
-
-export const saveOrder = (o: Order) => void store.set(o.ref, o);
-export const getOrder = (ref: string) => store.get(ref);
-export const listOrders = () => Array.from(store.values()).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
 export const newRef = () => `SW-${Date.now().toString(36).toUpperCase()}-${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
+export const REF_RE = /^SW-[A-Z0-9]{4,12}-[A-Z0-9]{2,8}$/;

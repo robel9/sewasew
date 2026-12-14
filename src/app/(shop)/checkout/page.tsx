@@ -1,7 +1,9 @@
 "use client";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useStore } from "@/lib/store";
+import { useAuth } from "@/lib/auth";
+import type { ShopOrder } from "@/lib/types";
 import { allCountries, formatPrice, linePrice, totals, zoneFor } from "@/lib/commerce";
 import { LineThumb, lineName } from "@/components/CartDrawer";
 import { ShieldIcon } from "@/components/Icons";
@@ -9,9 +11,19 @@ import { ShieldIcon } from "@/components/Icons";
 const STEPS = ["Details", "Shipping", "Payment"];
 
 export default function CheckoutPage() {
-  const { cart, currency, cartMeta } = useStore();
+  const { cart, currency, cartMeta, saveOrder, ready } = useStore();
+  const { user } = useAuth();
   const [step, setStep] = useState(0);
   const [f, setF] = useState({ email: "", name: "", phone: "", country: "United States", line1: "", city: "", postal: "", news: true });
+  // Signed-in customers start with their saved details.
+  useEffect(() => {
+    if (!user) return;
+    setF((x) => ({
+      ...x,
+      email: x.email || user.email, name: x.name || user.name, phone: x.phone || user.phone,
+      ...(user.address && !x.line1 ? { line1: user.address.line1, city: user.address.city, postal: user.address.postal, country: user.address.country || x.country } : {}),
+    }));
+  }, [user]);
   const [method, setMethod] = useState("card");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -23,6 +35,7 @@ export default function CheckoutPage() {
   const ethiopia = f.country === "Ethiopia";
   const addis = ethiopia && /addis/i.test(f.city);
 
+  if (!ready) return <div className="container empty">Loading your bag…</div>;
   if (cart.length === 0) {
     return (
       <div className="container empty">
@@ -43,6 +56,14 @@ export default function CheckoutPage() {
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error ?? "Payment could not start");
+      // No database yet: the order is kept in this browser (and in the user's account if signed in).
+      const o = data.order;
+      const order: ShopOrder = {
+        kind: "order", ...o, userId: user?.id,
+        status: "placed",
+        history: [{ status: "placed", at: o.createdAt }],
+      };
+      saveOrder(order);
       window.location.href = data.redirectUrl;
     } catch (e) {
       setError((e as Error).message);
@@ -69,7 +90,11 @@ export default function CheckoutPage() {
         {step === 0 && (
           <form onSubmit={(e) => { e.preventDefault(); setStep(1); }}>
             <h2>Your details</h2>
-            <p className="small muted">Checking out as a guest. <Link href="/account" style={{ textDecoration: "underline" }}>Sign in</Link> to save addresses.</p>
+            {user ? (
+              <p className="small muted">Signed in as {user.email}. This order will appear in <Link href="/account" style={{ textDecoration: "underline" }}>your account</Link>.</p>
+            ) : (
+              <p className="small muted">Checking out as a guest. <Link href="/sign-in?next=/checkout" style={{ textDecoration: "underline" }}>Sign in</Link> to keep your orders in one place.</p>
+            )}
             <div className="field"><label htmlFor="email">Email</label><input id="email" className="input" type="email" required autoComplete="email" value={f.email} onChange={set("email")} /></div>
             <div className="row">
               <div className="field"><label htmlFor="name">Full name</label><input id="name" className="input" required autoComplete="name" value={f.name} onChange={set("name")} /></div>

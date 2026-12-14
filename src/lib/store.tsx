@@ -1,20 +1,14 @@
 "use client";
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { createContext, useCallback, useContext, useMemo, useState } from "react";
 import type { CartLine, CurrencyCode } from "./commerce";
+import { usePersisted } from "./persist";
+import type { DesignRequest, ShopOrder, TimelineEvent } from "./types";
 
-export interface SavedOrder {
-  number: string;
-  date: string;
-  email: string;
-  total: number;
-  currency: CurrencyCode;
-  items: { name: string; qty: number; size: string; colour: string }[];
-  country: string;
-  status: "Paid" | "Processing" | "Shipped";
-  provider: string;
-}
+interface CartMeta { code: string; giftMessage: string; note: string; giftWrap: boolean }
+const EMPTY_META: CartMeta = { code: "", giftMessage: "", note: "", giftWrap: false };
 
 interface StoreState {
+  ready: boolean;
   currency: CurrencyCode;
   setCurrency: (c: CurrencyCode) => void;
   cart: CartLine[];
@@ -28,43 +22,40 @@ interface StoreState {
   wishlist: string[];
   toggleWish: (slug: string) => void;
   addWishes: (slugs: string[]) => void;
-  orders: SavedOrder[];
-  saveOrder: (o: SavedOrder) => void;
-  cartMeta: { code: string; giftMessage: string; note: string; giftWrap: boolean };
-  setCartMeta: (m: Partial<StoreState["cartMeta"]>) => void;
+  orders: ShopOrder[];
+  saveOrder: (o: ShopOrder) => void;
+  updateOrder: (number: string, patch: Partial<ShopOrder>, event?: Omit<TimelineEvent, "at">) => void;
+  designs: DesignRequest[];
+  saveDesign: (d: DesignRequest) => void;
+  updateDesign: (number: string, patch: Partial<DesignRequest>, event?: Omit<TimelineEvent, "at">) => void;
+  removeSamples: () => void;
+  cartMeta: CartMeta;
+  setCartMeta: (m: Partial<CartMeta>) => void;
   toast: string | null;
   showToast: (t: string) => void;
 }
 
 const Ctx = createContext<StoreState | null>(null);
 
-function usePersisted<T>(key: string, initial: T) {
-  const [v, setV] = useState<T>(initial);
-  const [ready, setReady] = useState(false);
-  useEffect(() => {
-    try {
-      const raw = localStorage.getItem(key);
-      if (raw) setV(JSON.parse(raw));
-    } catch {}
-    setReady(true);
-  }, [key]);
-  useEffect(() => {
-    if (ready) localStorage.setItem(key, JSON.stringify(v));
-  }, [key, v, ready]);
-  return [v, setV] as const;
-}
-
 const lineKey = (l: Omit<CartLine, "key" | "qty">) =>
   [l.productId, l.colour, l.size, l.lookSlug ?? "", l.giftCardAmount ?? ""].join("|");
 
+const withEvent = <T extends { history: TimelineEvent[] }>(x: T, patch: Partial<T>, event?: Omit<TimelineEvent, "at">): T => ({
+  ...x,
+  ...patch,
+  history: event ? [...x.history, { ...event, at: new Date().toISOString() }] : x.history,
+});
+
 export function StoreProvider({ children }: { children: React.ReactNode }) {
   const [currency, setCurrency] = usePersisted<CurrencyCode>("sw-currency", "USD");
-  const [cart, setCart] = usePersisted<CartLine[]>("sw-cart", []);
+  const [cart, setCart, cartReady] = usePersisted<CartLine[]>("sw-cart", []);
   const [wishlist, setWishlist] = usePersisted<string[]>("sw-wish", []);
-  const [orders, setOrders] = usePersisted<SavedOrder[]>("sw-orders", []);
-  const [cartMeta, setMeta] = usePersisted("sw-cartmeta", { code: "", giftMessage: "", note: "", giftWrap: false });
+  const [rawOrders, setOrders, ordersReady] = usePersisted<ShopOrder[]>("sw-orders-v2", []);
+  const [designs, setDesigns, designsReady] = usePersisted<DesignRequest[]>("sw-designs", []);
+  const [cartMeta, setMeta] = usePersisted<CartMeta>("sw-cartmeta", EMPTY_META);
   const [cartOpen, setCartOpen] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
+  const orders = Array.isArray(rawOrders) ? rawOrders : [];
 
   const showToast = useCallback((t: string) => {
     setToast(t);
@@ -90,6 +81,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
 
   const value = useMemo<StoreState>(
     () => ({
+      ready: cartReady && ordersReady && designsReady,
       currency, setCurrency,
       cart,
       addToCart: (l) => addMany([l]),
@@ -102,12 +94,20 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       toggleWish: (slug) => setWishlist((w) => (w.includes(slug) ? w.filter((x) => x !== slug) : [...w, slug])),
       addWishes: (slugs) => setWishlist((w) => Array.from(new Set([...w, ...slugs]))),
       orders,
-      saveOrder: (o) => setOrders((os) => (os.some((x) => x.number === o.number) ? os : [o, ...os])),
+      saveOrder: (o) => setOrders((os) => [o, ...os.filter((x) => x.number !== o.number)]),
+      updateOrder: (n, patch, ev) => setOrders((os) => os.map((o) => (o.number === n ? withEvent(o, patch, ev) : o))),
+      designs,
+      saveDesign: (d) => setDesigns((ds) => [d, ...ds.filter((x) => x.number !== d.number)]),
+      updateDesign: (n, patch, ev) => setDesigns((ds) => ds.map((d) => (d.number === n ? withEvent(d, patch, ev) : d))),
+      removeSamples: () => {
+        setOrders((os) => os.filter((o) => !o.sample));
+        setDesigns((ds) => ds.filter((d) => !d.sample));
+      },
       cartMeta,
       setCartMeta: (m) => setMeta((p) => ({ ...p, ...m })),
       toast, showToast,
     }),
-    [currency, setCurrency, cart, setCart, addMany, cartOpen, wishlist, setWishlist, orders, setOrders, cartMeta, setMeta, toast, showToast]
+    [cartReady, ordersReady, designsReady, currency, setCurrency, cart, setCart, addMany, cartOpen, wishlist, setWishlist, orders, setOrders, designs, setDesigns, cartMeta, setMeta, toast, showToast]
   );
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

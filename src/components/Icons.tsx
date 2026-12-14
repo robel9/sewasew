@@ -15,3 +15,17 @@ export const GiftIcon = ({ size }: P) => (<svg {...s(size)}><path d="M4 11h16v10
 export const ArrowL = ({ size }: P) => (<svg {...s(size)}><path d="M15 6l-6 6 6 6" /></svg>);
 export const ArrowR = ({ size }: P) => (<svg {...s(size)}><path d="M9 6l6 6-6 6" /></svg>);
 export const SendIcon = ({ size }: P) => (<svg {...s(size)}><path d="M4 12 20 4l-6 16-3-7-7-1Z" /></svg>);
+export const CheckIcon = ({ size }: P) => (<svg {...s(size)}><path d="M5 12.5 10 17l9-10" /></svg>);
+export const PenIcon = ({ size }: P) => (<svg {...s(size)}><path d="M4 20l4-1 11-11-3-3L5 16l-1 4Z" /><path d="m14 7 3 3" /></svg>);
+export const PinIcon = ({ size }: P) => (<svg {...s(size)}><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z" /><circle cx="12" cy="9.5" r="2.5" /></svg>);
+export const WhatsAppIcon = ({ size = 22 }: P) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+    <path fillRule="evenodd" d="M12 2.4a9.6 9.6 0 0 0-8.3 14.4L2.4 21.6l4.9-1.3A9.6 9.6 0 1 0 12 2.4Zm0 1.8a7.8 7.8 0 1 1-4 14.5l-.3-.2-2.9.8.8-2.8-.2-.3A7.8 7.8 0 0 1 12 4.2Z" />
+    <path d="M9.1 7.5c-.2-.4-.4-.4-.6-.4H8c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.9 4.5 3.9 2.2.9 2.7.7 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3l-1.7-.8c-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.3-.1-1.1-.4-2-1.2-.7-.7-1.2-1.5-1.4-1.7-.1-.3 0-.4.1-.5l.4-.5.3-.5c.1-.2 0-.4 0-.5l-.9-2.2Z" />
+  </svg>
+);
+export const TelegramIcon = ({ size = 22 }: P) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+    <path d="M21.4 4.3 3 11.4c-1 .4-1 1.3-.1 1.6l4.7 1.5 1.8 5.4c.2.7.7.8 1.2.4l2.6-2.1 4.9 3.6c.7.5 1.4.2 1.6-.7l3.1-14.9c.3-1.3-.5-1.9-1.4-1.6Zm-3.6 3.6-8.4 7.6-.3 3.4-1.4-4.5 9.8-6.8c.4-.3.7.1.3.3Z" />
+  </svg>
+);

@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { Fragment, useEffect, useRef, useState } from "react";
 import { CONTACT } from "@/lib/policies";
-import { ChatIcon, CloseIcon, SendIcon } from "./Icons";
+import { ChatIcon, CloseIcon, SendIcon, TelegramIcon, WhatsAppIcon } from "./Icons";
 
 type Lang = "en" | "am" | "om";
 interface Msg { role: "user" | "model"; text: string }
@@ -119,9 +119,21 @@ export default function ChatWidget() {
           </form>
         </div>
       )}
-      <button className="chat-fab" onClick={() => setOpen((o) => !o)} aria-expanded={open}>
-        <ChatIcon /> {t.open}
-      </button>
+      <div className="fab-stack">
+        {!open && (
+          <>
+            <a className="fab-round tg" href={CONTACT.telegram} target="_blank" rel="noreferrer" aria-label="Chat with Sewasew on Telegram">
+              <TelegramIcon size={22} /><span className="fab-tip">Chat on Telegram</span>
+            </a>
+            <a className="fab-round wa" href={CONTACT.whatsapp} target="_blank" rel="noreferrer" aria-label="Chat with Sewasew on WhatsApp">
+              <WhatsAppIcon size={24} /><span className="fab-tip">Chat on WhatsApp</span>
+            </a>
+          </>
+        )}
+        <button className="chat-fab" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-label={open ? "Close the assistant" : t.open}>
+          {open ? <CloseIcon size={18} /> : <ChatIcon size={18} />} <span className="fab-label">{open ? "Close" : t.open}</span>
+        </button>
+      </div>
     </>
   );
 }

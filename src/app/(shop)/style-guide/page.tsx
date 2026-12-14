@@ -11,7 +11,7 @@ const COLOURS = [
 
 export default function StyleGuide() {
   return (
-    <div className="container" style={{ padding: "48px 24px 72px" }}>
+    <div className="container" style={{ paddingBlock: "48px 72px" }}>
       <div className="eyebrow">Phase 2 deliverable</div>
       <h1>Sewasew style guide</h1>
       <p className="muted" style={{ maxWidth: 640 }}>Warm, editorial and unhurried: large imagery, generous white space, one deep accent colour for actions, refined serif headlines over a clean sans-serif for interface text.</p>

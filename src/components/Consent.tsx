@@ -18,7 +18,7 @@ export default function Consent() {
         </>
       )}
       {choice === null && (
-        <div role="dialog" aria-label="Cookie consent" style={{ position: "fixed", left: 20, bottom: 20, zIndex: 75, maxWidth: 380, background: "#fff", border: "1px solid var(--line)", borderRadius: 8, padding: 18, boxShadow: "var(--shadow)", fontSize: 13 }}>
+        <div role="dialog" aria-label="Cookie consent" className="consent">
           <p>We use essential storage for your bag and, with your permission, analytics to improve the shop.</p>
           <div style={{ display: "flex", gap: 8 }}>
             <button className="btn btn-sm" onClick={() => decide("yes")}>Accept</button>

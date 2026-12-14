@@ -4,14 +4,15 @@ import { useEffect, useState } from "react";
 import { getProduct } from "@/lib/catalog";
 import ProductArt from "./ProductArt";
 
-// Campaign slots follow the Ethiopian calendar (proposal: Brand storytelling).
-// `from` is month-day in the Gregorian calendar; the slot whose date comes
-// next leads the carousel. Images swap for campaign photography in Phase 4.
+// Full-bleed campaign, following the Ethiopian calendar (proposal: Brand
+// storytelling). `from` is month-day in the Gregorian calendar; the campaign
+// whose date comes next leads. Left: the piece as a still life. Right: a
+// close-up of its weave. Both swap for campaign photography in Phase 4.
 const CAMPAIGNS = [
-  { from: "01-07", eyebrow: "The Genna edit", title: <>Gather for <em>Genna</em></>, copy: "Handwoven white and gold for Ethiopian Christmas, ready to ship worldwide.", primary: { label: "Shop the edit", href: "/collections/holiday" }, secondary: { label: "Gift guide", href: "/gifts" }, pieces: ["axum-tibeb-kemis", "abbay-tibeb-shirt"], bg: "#2B2420" },
-  { from: "01-19", eyebrow: "Timkat", title: <>White for <em>Timkat</em></>, copy: "Netela, gabi and kemis for the Epiphany procession.", primary: { label: "Shop Timkat", href: "/looks/timkat-morning" }, secondary: { label: "Netela", href: "/collections/accessories" }, pieces: ["gondar-everyday-kemis", "gabi-wrap"], bg: "#24313A" },
-  { from: "02-01", eyebrow: "Wedding season", title: <>Made for <em>the melse</em></>, copy: "Matching tibeb for the couple, the family and every guest.", primary: { label: "Shop wedding", href: "/collections/wedding" }, secondary: { label: "Made to measure", href: "/appointments" }, pieces: ["lalibela-menen-dress", "simien-habesha-suit"], bg: "#3A1E1C" },
-  { from: "09-11", eyebrow: "Enkutatash · Meskel", title: <>A new year <em>in bloom</em></>, copy: "Adey abeba daisies, embroidered by hand for the new year and Meskel.", primary: { label: "Shop holiday", href: "/collections/holiday" }, secondary: { label: "Family looks", href: "/looks/meskel-family" }, pieces: ["meskel-daisy-dress", "little-tsehay-kids-kemis"], bg: "#3B2A12" },
+  { from: "01-07", eyebrow: "The Genna edit", title: <>Gather for <em>Genna</em></>, primary: { label: "Shop the edit", href: "/collections/holiday" }, secondary: { label: "Design your own", href: "/design" }, piece: "axum-tibeb-kemis", c: 0, bgL: "#A79B8B", bgR: "#7d7266" },
+  { from: "01-19", eyebrow: "Timkat", title: <>White for <em>Timkat</em></>, primary: { label: "Shop Timkat", href: "/looks/timkat-morning" }, secondary: { label: "Netela", href: "/collections/accessories" }, piece: "gondar-everyday-kemis", c: 0, bgL: "#8E9AA0", bgR: "#6d787e" },
+  { from: "02-01", eyebrow: "Wedding season", title: <>Made for <em>the melse</em></>, primary: { label: "Shop wedding", href: "/collections/wedding" }, secondary: { label: "Design your own", href: "/design" }, piece: "lalibela-menen-dress", c: 0, bgL: "#A48E82", bgR: "#7a645a" },
+  { from: "09-11", eyebrow: "Enkutatash · Meskel", title: <>A new year <em>in bloom</em></>, primary: { label: "Shop holiday", href: "/collections/holiday" }, secondary: { label: "Family looks", href: "/looks/meskel-family" }, piece: "meskel-daisy-dress", c: 0, bgL: "#A69878", bgR: "#7c6f55" },
 ];
 
 function ordered(today = new Date()) {
@@ -26,33 +27,33 @@ export default function Hero() {
   const [i, setI] = useState(0);
   useEffect(() => setSlides(ordered()), []);
   useEffect(() => {
-    const t = setInterval(() => setI((x) => (x + 1) % slides.length), 7000);
+    const t = setInterval(() => setI((x) => (x + 1) % slides.length), 8000);
     return () => clearInterval(t);
   }, [slides.length]);
   const s = slides[i];
+  const p = getProduct(s.piece)!;
+  const c = p.colours[s.c] ?? p.colours[0];
 
   return (
-    <section className="hero" style={{ background: s.bg, color: "#f6efe3", transition: "background .6s" }} aria-roledescription="carousel">
-      <div className="hero-copy">
-        <div className="eyebrow" style={{ color: "#e6c877" }}>{s.eyebrow}</div>
+    <section className="hero-full" aria-roledescription="carousel" aria-label="Campaigns">
+      <div className="art" key={`l${s.from}`}>
+        <ProductArt garment={p.garment} fabric={c.hex} band={c.band} backdrop={s.bgL} scale={0.74} label={p.name} />
+      </div>
+      <div className="art" key={`r${s.from}`}>
+        <ProductArt garment={p.garment} fabric={c.hex} band={c.band} view="detail" label={`Close-up of the woven tibeb on the ${p.name}`} />
+      </div>
+      <div className="hero-caption">
+        <span className="eyebrow">{s.eyebrow}</span>
         <h1>{s.title}</h1>
-        <p style={{ fontSize: 17, maxWidth: 440, opacity: 0.85 }}>{s.copy}</p>
         <div className="cta-row">
           <Link href={s.primary.href} className="btn btn-light">{s.primary.label}</Link>
-          <Link href={s.secondary.href} className="link" style={{ color: "#fff" }}>{s.secondary.label}</Link>
-        </div>
-        <div className="hero-dots" role="tablist">
-          {slides.map((x, j) => (
-            <button key={x.from} role="tab" aria-selected={i === j} aria-label={x.eyebrow} className={i === j ? "on" : ""} style={i === j ? { background: "#fff" } : { background: "rgba(255,255,255,.3)" }} onClick={() => setI(j)} />
-          ))}
+          <Link href={s.secondary.href} className="btn btn-ghost">{s.secondary.label}</Link>
         </div>
       </div>
-      <div className="hero-art">
-        {s.pieces.map((slug, k) => {
-          const p = getProduct(slug)!;
-          const c = p.colours[0];
-          return <ProductArt key={slug + k} garment={p.garment} fabric={c.hex} band={c.band} backdrop={k ? "#CDB89A" : "#E3D3BA"} label={p.name} />;
-        })}
+      <div className="hero-dots" role="tablist">
+        {slides.map((x, j) => (
+          <button key={x.from} role="tab" aria-selected={i === j} aria-label={x.eyebrow} className={i === j ? "on" : ""} onClick={() => setI(j)} />
+        ))}
       </div>
     </section>
   );

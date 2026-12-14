@@ -4,140 +4,152 @@ import ProductCard from "@/components/ProductCard";
 import LookFeature from "@/components/LookFeature";
 import ProductArt from "@/components/ProductArt";
 import CraftCarousel from "@/components/CraftCarousel";
-import Newsletter from "@/components/Newsletter";
 import { getProduct, looks, products } from "@/lib/catalog";
+import { BRAND } from "@/lib/brand";
+import { ChatIcon, PenIcon, TruckIcon } from "@/components/Icons";
 
 const OCCASIONS = [
-  { label: "Wedding", sub: "For the couple & guests", href: "/collections/wedding", slug: "lalibela-menen-dress", c: 1, bg: "#D9C2A5" },
-  { label: "Holidays", sub: "Genna · Timkat · Meskel", href: "/collections/holiday", slug: "meskel-daisy-dress", c: 0, bg: "#C9B48A" },
-  { label: "Church", sub: "Netela & white", href: "/search?q=church", slug: "netela-gauze-shawl", c: 0, bg: "#BFC9CF" },
-  { label: "Everyday", sub: "Linen & light cotton", href: "/collections/everyday", slug: "awash-wrap-dress", c: 0, bg: "#D4C6B0" },
+  { label: "Wedding", sub: "For the couple & every guest", href: "/collections/wedding", slug: "lalibela-menen-dress", c: 1, bg: "#9C8F80" },
+  { label: "Holidays", sub: "Genna · Timkat · Meskel", href: "/collections/holiday", slug: "meskel-daisy-dress", c: 0, bg: "#8F8574" },
+  { label: "Church", sub: "Netela & white", href: "/search?q=church", slug: "netela-gauze-shawl", c: 0, bg: "#8C949A" },
 ];
 
 export default function Home() {
-  const newIn = products.filter((p) => p.badges.includes("New")).concat(products.filter((p) => p.badges.includes("Bestseller"))).slice(0, 8);
+  // Newest first, then bestsellers, then everything else, so the row is always full (8 pieces).
+  const rank = (p: (typeof products)[number]) => (p.badges.includes("New") ? 0 : p.badges.includes("Bestseller") ? 1 : 2);
+  const newIn = products.map((p, i) => ({ p, i })).sort((a, b) => rank(a.p) - rank(b.p) || a.i - b.i).slice(0, 8).map(({ p }) => p);
+  const women = getProduct("axum-tibeb-kemis")!;
+  const men = getProduct("simien-habesha-suit")!;
   return (
     <>
       <Hero />
 
-      <section className="section container">
-        <div className="section-head">
-          <div>
-            <div className="eyebrow">Shop by occasion</div>
-            <h2>Dressed for every celebration</h2>
-          </div>
-          <Link href="/collections/all" className="link">Shop all</Link>
-        </div>
-        <div className="grid-4">
-          {OCCASIONS.map((o) => {
-            const p = getProduct(o.slug)!;
-            const c = p.colours[o.c];
-            return (
-              <Link key={o.label} href={o.href} className="tile occasion-tile">
-                <ProductArt garment={p.garment} fabric={c.hex} band={c.band} backdrop={o.bg} label={o.label} />
-                <span className="tile-sub">{o.sub}</span>
-                <span className="tile-label">{o.label}</span>
-              </Link>
-            );
-          })}
+      <section className="motto-band">
+        <span className="eyebrow">Sewasew Design · {BRAND.city}</span>
+        <p className="motto">{BRAND.motto}</p>
+        <p>{BRAND.mottoSub}</p>
+        <div className="cta-row" style={{ justifyContent: "center" }}>
+          <Link href="/design" className="btn">Design your own</Link>
+          <Link href="/story" className="link">Read our story</Link>
         </div>
       </section>
 
-      <section className="section container" style={{ paddingTop: 0 }}>
-        <div className="section-head">
-          <div>
-            <div className="eyebrow">New arrivals</div>
-            <h2>Fresh from the loom</h2>
-          </div>
-          <Link href="/collections/new" className="link">View all new</Link>
+      <section className="duo" aria-label="Shop women and men">
+        <Link href="/collections/women" className="tile">
+          <ProductArt garment={women.garment} fabric={women.colours[1].hex} band={women.colours[1].band} backdrop="#A79B8B" scale={0.78} label="Women" />
+          <div className="tile-copy"><h3>Women</h3><span className="link">Shop women</span></div>
+        </Link>
+        <Link href="/collections/men" className="tile">
+          <ProductArt garment={men.garment} fabric={men.colours[0].hex} band={men.colours[0].band} backdrop="#8E8579" scale={0.78} label="Men" />
+          <div className="tile-copy"><h3>Men</h3><span className="link">Shop men</span></div>
+        </Link>
+      </section>
+
+      <section className="section container">
+        <div className="section-head centered">
+          <span className="eyebrow">New arrivals</span>
+          <h2>Fresh from the loom</h2>
+          <Link href="/collections/new" className="link">View all</Link>
         </div>
         <div className="grid-4">
           {newIn.map((p) => (<ProductCard key={p.id} p={p} />))}
         </div>
       </section>
 
-      <section className="section container" style={{ paddingTop: 0 }}>
-        <div className="section-head">
-          <div>
-            <div className="eyebrow">Complete outfits</div>
-            <h2>Shop the look</h2>
-          </div>
-          <Link href="/looks" className="link">All looks</Link>
+      <section className="split" aria-label="Design your own">
+        <div className="art">
+          <ProductArt garment="kemis" fabric="#F4ECDD" band="#9B2D2A" pattern="meskel" embroidery="adey" sleeve="three-quarter" backdrop="#CFC6BA" scale={0.8} label="A kemis designed with the Sewasew builder" />
         </div>
-        <LookFeature look={looks[0]} showTitle={false} />
-      </section>
-
-      <section className="section" style={{ background: "var(--paper)" }}>
-        <div className="container">
-          <CraftCarousel />
+        <div className="copy">
+          <span className="eyebrow">Design your own</span>
+          <h2>Your dress. <em>Your tibeb.</em></h2>
+          <p className="lede">Choose the garment, the fabric colour, the woven pattern and the embroidery. Watch it come together as you go, then send it with your measurements. Our atelier replies with a quote before a single thread is woven.</p>
+          <ol className="small muted" style={{ paddingLeft: 18, margin: "0 0 28px", lineHeight: 2 }}>
+            <li>Choose a garment and fabric</li>
+            <li>Pick your tibeb pattern and thread</li>
+            <li>Add embroidery and your measurements</li>
+            <li>Receive a quote, then follow it on the tracker</li>
+          </ol>
+          <Link href="/design" className="btn">Start designing</Link>
         </div>
       </section>
 
       <section className="section container">
-        <div className="story">
-          <div>
-            <div className="eyebrow" style={{ color: "var(--accent)" }}>From Addis Ababa</div>
-            <h2>Rooted in craft.<br /><em>Made to be worn.</em></h2>
-            <p className="muted">
-              Sewasew works with weavers and embroiderers to bring Ethiopian clothing to customers wherever they live. Every piece carries the hand of the person who made it.
-            </p>
-            {/* Proposal: only figures Sewasew can state accurately. Placeholders until confirmed. */}
-            <div className="figures">
-              <div><b>Handwoven</b><span>on traditional pit looms</span></div>
-              <div><b>Worldwide</b><span>shipping from Addis Ababa</span></div>
-            </div>
-            <Link href="/story" className="btn">Read our story</Link>
-          </div>
-          <div className="tile" style={{ aspectRatio: "6 / 5" }}>
-            <ProductArt garment="kemis" fabric="#F3EADB" band="#2F6B4F" view="detail" label="Close-up of woven tibeb" />
-          </div>
+        <div className="section-head centered">
+          <span className="eyebrow">Shop by occasion</span>
+          <h2>Dressed for every celebration</h2>
         </div>
-      </section>
-
-      <section className="section container" style={{ paddingTop: 0 }}>
-        <div className="section-head">
-          <div>
-            <div className="eyebrow">Gifting</div>
-            <h2>Gifts for home and away</h2>
-            <p className="muted" style={{ maxWidth: 520 }}>Sending love to family in Ethiopia, or celebrating a holiday abroad? Add a gift message and wrap at checkout.</p>
-          </div>
-          <Link href="/gifts" className="link">Gift guide</Link>
-        </div>
-        <div className="grid-4">
-          {[
-            { label: "For her", href: "/gifts?for=her", slug: "netela-gauze-shawl", c: 2, bg: "#E1CDB8" },
-            { label: "For him", href: "/gifts?for=him", slug: "abbay-tibeb-shirt", c: 1, bg: "#C8B9A3" },
-            { label: "For kids", href: "/gifts?for=kids", slug: "little-tsehay-kids-kemis", c: 1, bg: "#E4D3B0" },
-            { label: "Under $50", href: "/gifts?price=50", slug: "tana-tibeb-scarf", c: 1, bg: "#D6C7B4" },
-          ].map((g) => {
-            const p = getProduct(g.slug)!;
-            const c = p.colours[g.c];
+        <div className="trio">
+          {OCCASIONS.map((o) => {
+            const p = getProduct(o.slug)!;
+            const c = p.colours[o.c] ?? p.colours[0];
             return (
-              <Link key={g.label} href={g.href} className="tile occasion-tile">
-                <ProductArt garment={p.garment} fabric={c.hex} band={c.band} backdrop={g.bg} label={g.label} />
-                <span className="tile-sub">Explore</span>
-                <span className="tile-label">{g.label}</span>
+              <Link key={o.label} href={o.href} className="tile">
+                <ProductArt garment={p.garment} fabric={c.hex} band={c.band} backdrop={o.bg} scale={0.8} label={o.label} />
+                <div className="tile-copy"><h3>{o.label}</h3><span className="small">{o.sub}</span></div>
               </Link>
             );
           })}
         </div>
       </section>
 
-      <section className="container" style={{ paddingBottom: 72 }}>
-        <div className="service">
-          <div className="service-copy">
-            <div className="eyebrow" style={{ color: "#e6c877" }}>Personal service · complimentary</div>
-            <h2 style={{ color: "#fff" }}>Made to measure</h2>
-            <p style={{ maxWidth: 380, opacity: 0.8 }}>Send your measurements or book a fitting in Addis Ababa. Our team replies by WhatsApp, Telegram or email.</p>
-            <Link href="/appointments" className="btn btn-light">Request a fitting</Link>
+      <section className="container" style={{ paddingBottom: "clamp(64px, 8vw, 120px)" }}>
+        <div className="section-head centered">
+          <span className="eyebrow">Complete outfits</span>
+          <h2>Shop the look</h2>
+          <Link href="/looks" className="link">All looks</Link>
+        </div>
+        <LookFeature look={looks[0]} showTitle={false} />
+      </section>
+
+      <section className="split reverse" aria-label="Our story">
+        <div className="art">
+          <ProductArt garment="kemis" fabric="#F3EADB" band="#2F6B4F" view="detail" label="Close-up of woven tibeb" />
+        </div>
+        <div className="copy">
+          <span className="eyebrow">From {BRAND.city}</span>
+          <h2>Rooted in craft. <em>Made to be worn.</em></h2>
+          <p className="lede">Sewasew works with weavers and embroiderers to bring Ethiopian clothing to customers wherever they live. Every piece carries the hand of the person who made it.</p>
+          {/* Proposal: only figures Sewasew can state accurately. */}
+          <div className="figures">
+            <div><b>Handwoven</b><span>on traditional pit looms</span></div>
+            <div><b>Worldwide</b><span>shipping from {BRAND.city}</span></div>
           </div>
-          <div style={{ minHeight: 320 }}>
-            <ProductArt garment="suit" fabric="#F4ECDD" band="#B8862E" backdrop="#8C7A63" label="Habesha suit" />
+          <div className="cta-row">
+            <Link href="/story" className="btn btn-outline">Our story</Link>
+            <Link href="/about" className="link">About Sewasew</Link>
           </div>
         </div>
       </section>
 
-      <Newsletter />
+      <section className="section container">
+        <CraftCarousel />
+      </section>
+
+      <section className="container" style={{ paddingBottom: "clamp(64px, 8vw, 110px)" }}>
+        <div className="values">
+          <div>
+            <TruckIcon size={22} />
+            <h3 style={{ marginTop: 14 }}>Worldwide, tracked</h3>
+            <p className="small muted">Duties shown before you pay. Follow every step on the <Link href="/track" className="u">delivery tracker</Link>.</p>
+          </div>
+          <div>
+            <PenIcon size={22} />
+            <h3 style={{ marginTop: 14 }}>Made for you</h3>
+            <p className="small muted">Design your own piece or <Link href="/appointments" className="u">book a fitting</Link> in {BRAND.city}.</p>
+          </div>
+          <div>
+            <ChatIcon size={22} />
+            <h3 style={{ marginTop: 14 }}>Talk to us</h3>
+            <p className="small muted">Chat on WhatsApp or Telegram, or ask our assistant in English, Amharic or Afaan Oromoo.</p>
+          </div>
+          <div>
+            <span style={{ fontFamily: "var(--font-serif)", fontSize: 22, lineHeight: 1 }}>30</span>
+            <h3 style={{ marginTop: 14 }}>Day returns</h3>
+            <p className="small muted">Unworn pieces back within 30 days. <Link href="/shipping-returns" className="u">Details</Link>.</p>
+          </div>
+        </div>
+      </section>
     </>
   );
 }

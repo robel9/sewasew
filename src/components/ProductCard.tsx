@@ -23,16 +23,17 @@ export default function ProductCard({ p, initialColour }: { p: Product; initialC
         {badge && <span className={`card-badge ${off ? "sale" : ""}`}>{badge}</span>}
         <button className={`card-wish ${wished ? "on" : ""}`} aria-label={wished ? "Remove from wishlist" : "Add to wishlist"} aria-pressed={wished}
           onClick={() => { toggleWish(p.slug); showToast(wished ? "Removed from wishlist" : "Saved to wishlist"); }}>
-          <HeartIcon size={18} filled={wished} />
+          <HeartIcon size={17} filled={wished} />
         </button>
         <Link href={`/products/${p.slug}?colour=${encodeURIComponent(c.name)}`} aria-label={p.name}>
-          <ProductArt garment={p.garment} fabric={c.hex} band={c.band} label={`${p.name} in ${c.name}`} />
+          <ProductArt garment={p.garment} fabric={c.hex} band={c.band} backdrop="#ECE7E0" scale={0.9} label={`${p.name} in ${c.name}`} />
+          <span className="alt" aria-hidden><ProductArt garment={p.garment} fabric={c.hex} band={c.band} view="detail" label="" /></span>
         </Link>
         <div className="card-quick">
           {oneSize ? (
-            <button className="btn btn-light btn-block btn-sm" onClick={() => addToCart({ productId: p.id, colour: c.name, size: p.sizes[0] })}>Add to bag</button>
+            <button className="btn btn-block btn-sm" onClick={() => addToCart({ productId: p.id, colour: c.name, size: p.sizes[0] })}>Add to bag</button>
           ) : (
-            <Link className="btn btn-light btn-block btn-sm" href={`/products/${p.slug}?colour=${encodeURIComponent(c.name)}`}>Choose size</Link>
+            <Link className="btn btn-block btn-sm" href={`/products/${p.slug}?colour=${encodeURIComponent(c.name)}`}>Choose size</Link>
           )}
         </div>
       </div>
