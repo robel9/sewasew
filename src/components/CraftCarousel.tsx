@@ -2,7 +2,9 @@
 import Link from "next/link";
 import { useRef } from "react";
 import { crafts } from "@/lib/catalog";
+import { CRAFT_PHOTO } from "@/lib/photos";
 import ProductArt from "./ProductArt";
+import Photo from "./Photo";
 import { ArrowL, ArrowR } from "./Icons";
 
 export default function CraftCarousel() {
@@ -24,7 +26,9 @@ export default function CraftCarousel() {
         {crafts.map((c, i) => (
           <Link key={c.slug} href={`/craft/${c.slug}`} className="craft-card">
             <div className="tile">
-              <ProductArt garment="kemis" fabric={c.colour} band={c.band} view={i % 2 ? "fabric" : "detail"} label={c.title} />
+              {CRAFT_PHOTO[c.slug]
+                ? <Photo {...CRAFT_PHOTO[c.slug].card} sizes="(max-width: 900px) 72vw, 25vw" />
+                : <ProductArt garment="kemis" fabric={c.colour} band={c.band} view={i % 2 ? "fabric" : "detail"} label={c.title} />}
             </div>
             <h3>{c.tagline}</h3>
             <span className="link" style={{ fontSize: 11 }}>Explore {c.title}</span>

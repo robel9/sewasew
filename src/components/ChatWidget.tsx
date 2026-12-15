@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Fragment, useEffect, useRef, useState } from "react";
 import { CONTACT } from "@/lib/policies";
 import { ChatIcon, CloseIcon, SendIcon, TelegramIcon, WhatsAppIcon } from "./Icons";
@@ -49,6 +50,18 @@ export default function ChatWidget() {
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
   const body = useRef<HTMLDivElement>(null);
+  // On phones the buttons step aside while a section marked data-fab-clear (the home
+  // hero, whose caption sits where they float) fills the screen.
+  const path = usePathname();
+  const [away, setAway] = useState(false);
+  useEffect(() => {
+    const el = document.querySelector("[data-fab-clear]");
+    if (!el) { setAway(false); return; }
+    const phone = window.matchMedia("(max-width: 900px)");
+    const io = new IntersectionObserver(([e]) => setAway(phone.matches && e.intersectionRatio >= 0.2), { threshold: [0, 0.2, 0.5, 1] });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [path]);
 
   useEffect(() => {
     const saved = localStorage.getItem("sw-chat-lang") as Lang | null;
@@ -119,7 +132,7 @@ export default function ChatWidget() {
           </form>
         </div>
       )}
-      <aside className="fab-stack" aria-label="Chat with Sewasew">
+      <aside className={`fab-stack${away && !open ? " away" : ""}`} aria-label="Chat with Sewasew">
         {!open && (
           <>
             <a className="fab-round tg" href={CONTACT.telegram} target="_blank" rel="noreferrer" aria-label="Chat with Sewasew on Telegram">

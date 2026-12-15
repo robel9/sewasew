@@ -8,6 +8,8 @@ import { currencies, formatPrice, type CurrencyCode } from "@/lib/commerce";
 import { products, searchProducts } from "@/lib/catalog";
 import { ROLE_LABEL } from "@/lib/types";
 import ProductArt from "./ProductArt";
+import Photo from "./Photo";
+import type { PhotoKey } from "@/lib/photos";
 import { BagIcon, CloseIcon, HeartIcon, MenuIcon, SearchIcon, UserIcon } from "./Icons";
 
 interface Menu {
@@ -15,7 +17,7 @@ interface Menu {
   href: string;
   byProduct: { label: string; href: string }[];
   byOccasion: { label: string; href: string }[];
-  tiles: { label: string; href: string; slug: string; colour: number; bg: string }[];
+  tiles: { label: string; href: string; slug: string; colour: number; bg: string; photo?: PhotoKey }[];
 }
 
 const occ = [
@@ -35,7 +37,7 @@ const MENUS: Menu[] = [
     label: "Women", href: "/collections/women",
     byProduct: [{ label: "Shop all women", href: "/collections/women" }, { label: "New in", href: "/collections/new" }, { label: "Habesha kemis", href: "/search?q=kemis" }, { label: "Gowns & dresses", href: "/search?q=dress" }, { label: "Netela & shawls", href: "/collections/accessories" }, { label: "Sale", href: "/collections/sale" }],
     byOccasion: occ,
-    tiles: [{ label: "Wedding", href: "/collections/wedding", slug: "lalibela-menen-dress", colour: 0, bg: "#B9AC98" }, { label: "Holiday", href: "/collections/holiday", slug: "meskel-daisy-dress", colour: 0, bg: "#A39684" }],
+    tiles: [{ label: "Wedding", href: "/collections/wedding", slug: "lalibela-menen-dress", colour: 0, bg: "#B9AC98", photo: "wedding" }, { label: "Holiday", href: "/collections/holiday", slug: "meskel-daisy-dress", colour: 0, bg: "#A39684", photo: "charcoal" }],
   },
   {
     label: "Men", href: "/collections/men",
@@ -70,21 +72,13 @@ export default function Header() {
   const [mobile, setMobile] = useState(false);
   const [search, setSearch] = useState(false);
   const [account, setAccount] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const [q, setQ] = useState("");
   const router = useRouter();
   const path = usePathname();
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const accountRef = useRef<HTMLDivElement>(null);
-  const home = path === "/";
 
   useEffect(() => { setOpen(null); setMobile(false); setSearch(false); setAccount(false); }, [path]);
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") { setOpen(null); setSearch(false); setAccount(false); setMobile(false); } };
     const onClick = (e: MouseEvent) => { if (accountRef.current && !accountRef.current.contains(e.target as Node)) setAccount(false); };
@@ -97,13 +91,13 @@ export default function Header() {
   const results = q.trim().length > 1 ? searchProducts(q).slice(0, 5) : products.filter((p) => p.badges.includes("Bestseller")).slice(0, 5);
   const enter = (i: number) => { clearTimeout(timer.current); timer.current = setTimeout(() => { setOpen(i); setSearch(false); }, 120); };
   const leave = () => { clearTimeout(timer.current); timer.current = setTimeout(() => setOpen(null), 180); };
-  const solid = !home || scrolled || open !== null || search || account || mobile;
   const firstName = user?.name.split(" ")[0] ?? "";
   const doSignOut = () => { signOut(); setAccount(false); setMobile(false); router.push("/"); };
 
   return (
     <>
-      <header className={`masthead ${home ? "home" : ""} ${solid ? "solid" : ""} ${scrolled ? "scrolled" : ""}`}>
+      {/* Always solid, also over the home hero: white text on photos fails contrast where a photo is bright. */}
+      <header className="masthead">
         <div className="announce">
           Free worldwide shipping over {formatPrice(250, currency)} · Handwoven in Addis Ababa · Duties shown before you pay
         </div>
@@ -196,7 +190,9 @@ export default function Header() {
                     const c = p.colours[t.colour] ?? p.colours[0];
                     return (
                       <Link key={t.label} href={t.href} className="tile" style={{ aspectRatio: "4 / 3" }}>
-                        <ProductArt garment={p.garment} fabric={c.hex} band={c.band} backdrop={t.bg} scale={0.82} />
+                        {t.photo
+                          ? <Photo name={t.photo} sizes="220px" alt="" />
+                          : <ProductArt garment={p.garment} fabric={c.hex} band={c.band} backdrop={t.bg} scale={0.82} />}
                         <span className="tile-label">{t.label}</span>
                       </Link>
                     );

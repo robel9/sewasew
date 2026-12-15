@@ -4,22 +4,22 @@ import ProductCard from "@/components/ProductCard";
 import LookFeature from "@/components/LookFeature";
 import ProductArt from "@/components/ProductArt";
 import CraftCarousel from "@/components/CraftCarousel";
-import { getProduct, looks, products } from "@/lib/catalog";
+import Photo from "@/components/Photo";
+import { looks, products } from "@/lib/catalog";
+import type { PhotoKey } from "@/lib/photos";
 import { BRAND } from "@/lib/brand";
 import { ChatIcon, PenIcon, TruckIcon } from "@/components/Icons";
 
-const OCCASIONS = [
-  { label: "Wedding", sub: "For the couple & every guest", href: "/collections/wedding", slug: "lalibela-menen-dress", c: 1, bg: "#9C8F80" },
-  { label: "Holidays", sub: "Genna · Timkat · Meskel", href: "/collections/holiday", slug: "meskel-daisy-dress", c: 0, bg: "#8F8574" },
-  { label: "Church", sub: "Netela & white", href: "/search?q=church", slug: "netela-gauze-shawl", c: 0, bg: "#8C949A" },
+const OCCASIONS: { label: string; sub: string; href: string; photo: PhotoKey }[] = [
+  { label: "Wedding", sub: "For the couple & every guest", href: "/collections/wedding", photo: "wedding" },
+  { label: "Holidays", sub: "Genna · Timkat · Meskel", href: "/collections/holiday", photo: "charcoal" },
+  { label: "Church", sub: "Netela & white", href: "/search?q=church", photo: "whiteGabi" },
 ];
 
 export default function Home() {
   // Newest first, then bestsellers, then everything else, so the row is always full (8 pieces).
   const rank = (p: (typeof products)[number]) => (p.badges.includes("New") ? 0 : p.badges.includes("Bestseller") ? 1 : 2);
   const newIn = products.map((p, i) => ({ p, i })).sort((a, b) => rank(a.p) - rank(b.p) || a.i - b.i).slice(0, 8).map(({ p }) => p);
-  const women = getProduct("axum-tibeb-kemis")!;
-  const men = getProduct("simien-habesha-suit")!;
   return (
     <>
       <Hero />
@@ -36,11 +36,11 @@ export default function Home() {
 
       <section className="duo" aria-label="Shop women and men">
         <Link href="/collections/women" className="tile">
-          <ProductArt garment={women.garment} fabric={women.colours[1].hex} band={women.colours[1].band} backdrop="#A79B8B" scale={0.78} label="Women" />
+          <Photo name="whiteKemis" sizes="(max-width: 900px) 100vw, 50vw" />
           <div className="tile-copy"><h3>Women</h3><span className="link">Shop women</span></div>
         </Link>
         <Link href="/collections/men" className="tile">
-          <ProductArt garment={men.garment} fabric={men.colours[0].hex} band={men.colours[0].band} backdrop="#8E8579" scale={0.78} label="Men" />
+          <Photo name="family" sizes="(max-width: 900px) 100vw, 50vw" />
           <div className="tile-copy"><h3>Men</h3><span className="link">Shop men</span></div>
         </Link>
       </section>
@@ -80,16 +80,28 @@ export default function Home() {
           <h2>Dressed for every celebration</h2>
         </div>
         <div className="trio">
-          {OCCASIONS.map((o) => {
-            const p = getProduct(o.slug)!;
-            const c = p.colours[o.c] ?? p.colours[0];
-            return (
-              <Link key={o.label} href={o.href} className="tile">
-                <ProductArt garment={p.garment} fabric={c.hex} band={c.band} backdrop={o.bg} scale={0.8} label={o.label} />
-                <div className="tile-copy"><h3>{o.label}</h3><span className="small">{o.sub}</span></div>
-              </Link>
-            );
-          })}
+          {OCCASIONS.map((o) => (
+            <Link key={o.label} href={o.href} className="tile">
+              <Photo name={o.photo} sizes="(max-width: 900px) 100vw, 33vw" />
+              <div className="tile-copy"><h3>{o.label}</h3><span className="small">{o.sub}</span></div>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <section className="container" style={{ paddingBottom: "clamp(64px, 8vw, 120px)" }} aria-label="Tibeb every day">
+        <div className="everyday">
+          <div className="copy">
+            <span className="eyebrow">Tibeb, every day</span>
+            <h2>Not only for <em>holidays</em></h2>
+            <p className="muted">A bomber jacket with a tibeb band. A hoodie with woven sleeves. Bring us the idea, and our weavers and tailors will make it for you.</p>
+            <div className="cta-row">
+              <Link href="/design" className="btn">Design your own</Link>
+              <Link href="/contact" className="link">Ask for a custom piece</Link>
+            </div>
+          </div>
+          <div className="frame"><Photo name="bomber" sizes="(max-width: 900px) 50vw, 33vw" /></div>
+          <div className="frame"><Photo name="hoodies" sizes="(max-width: 900px) 50vw, 33vw" /></div>
         </div>
       </section>
 
@@ -104,7 +116,8 @@ export default function Home() {
 
       <section className="split reverse" aria-label="Our story">
         <div className="art">
-          <ProductArt garment="kemis" fabric="#F3EADB" band="#2F6B4F" view="detail" label="Close-up of woven tibeb" />
+          <Photo name="spinning" sizes="(max-width: 900px) 100vw, 50vw" />
+          <span className="tile-label">Cotton, spun by hand</span>
         </div>
         <div className="copy">
           <span className="eyebrow">From {BRAND.city}</span>

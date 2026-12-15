@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import ProductArt from "@/components/ProductArt";
+import Photo from "@/components/Photo";
+import { CRAFT_PHOTO } from "@/lib/photos";
 import ProductCard from "@/components/ProductCard";
 import { crafts, getCraft, products } from "@/lib/catalog";
 
@@ -26,7 +28,11 @@ export default async function CraftPage({ params }: { params: Promise<{ slug: st
           <p style={{ fontSize: 20 }} className="serif">{c.tagline}</p>
           {c.body.map((b) => (<p key={b} className="muted">{b}</p>))}
         </div>
-        <div className="tile" style={{ aspectRatio: "5 / 4" }}><ProductArt garment="kemis" fabric={c.colour} band={c.band} view="detail" label={c.title} /></div>
+        <div className="tile plain" style={{ aspectRatio: "5 / 4" }}>
+          {CRAFT_PHOTO[c.slug]
+            ? <Photo {...CRAFT_PHOTO[c.slug].page} sizes="(max-width: 900px) 100vw, 55vw" priority />
+            : <ProductArt garment="kemis" fabric={c.colour} band={c.band} view="detail" label={c.title} />}
+        </div>
       </div>
       <h2>Made with {c.title.toLowerCase()}</h2>
       {made.length ? <div className="grid-4">{made.map((p) => (<ProductCard key={p.id} p={p} />))}</div> : <p className="muted">Coming soon.</p>}

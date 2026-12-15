@@ -14,7 +14,7 @@ export default function GiftCard() {
         <h2 style={{ color: "#fff" }}>Sewasew gift card</h2>
         <p style={{ opacity: 0.85, maxWidth: 380 }}>Delivered by email with your message. Spend online on anything at Sewasew.</p>
       </div>
-      <div style={{ padding: 48, display: "grid", gap: 16, alignContent: "center", background: "#fff", color: "var(--ink)" }}>
+      <div style={{ padding: "clamp(24px, 6vw, 48px)", display: "grid", gap: 16, alignContent: "center", background: "#fff", color: "var(--ink)" }}>
         <div className="sizes" role="radiogroup" aria-label="Amount">
           {GIFT_CARD_AMOUNTS.map((a) => (
             <button key={a} role="radio" aria-checked={amount === a} className={amount === a ? "on" : ""} onClick={() => setAmount(a)}>{formatPrice(a, currency)}</button>

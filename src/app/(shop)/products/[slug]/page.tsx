@@ -4,6 +4,7 @@ import ProductDetail from "@/components/ProductDetail";
 import ProductCard from "@/components/ProductCard";
 import LookFeature from "@/components/LookFeature";
 import { getProduct, looks, products, relatedProducts } from "@/lib/catalog";
+import { SITE_URL as site } from "@/lib/site";
 
 export function generateStaticParams() {
   return products.map((p) => ({ slug: p.slug }));
@@ -22,7 +23,6 @@ export default async function ProductPage({ params, searchParams }: { params: Pr
   const look = looks.find((l) => l.items.includes(p.slug));
   const related = relatedProducts(p);
   const collection = p.category === "accessories" ? "accessories" : p.category;
-  const site = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
   const jsonLd = [
     {
       "@context": "https://schema.org", "@type": "Product", name: p.name, description: p.description, sku: p.id, brand: { "@type": "Brand", name: "Sewasew Design" },

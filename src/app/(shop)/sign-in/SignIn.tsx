@@ -4,7 +4,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { useAuth } from "@/lib/auth";
 import { ROLE_LABEL } from "@/lib/types";
-import ProductArt from "@/components/ProductArt";
+import Photo from "@/components/Photo";
 
 // Only same-site paths are accepted as a return address.
 const safeNext = (n: string | null) => (n && n.startsWith("/") && !n.startsWith("//") ? n : "");
@@ -32,7 +32,7 @@ export default function SignIn() {
 
   const art = (
     <div className="art">
-      <ProductArt garment="kemis" fabric="#F4ECDD" band="#B8862E" backdrop="#B9B0A3" scale={0.66} label="Sewasew kemis" />
+      <Photo name="taupe" sizes="(max-width: 900px) 100vw, 50vw" priority />
     </div>
   );
 

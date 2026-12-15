@@ -1,18 +1,17 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { getProduct } from "@/lib/catalog";
-import ProductArt from "./ProductArt";
+import type { PhotoKey } from "@/lib/photos";
+import Photo from "./Photo";
 
 // Full-bleed campaign, following the Ethiopian calendar (proposal: Brand
 // storytelling). `from` is month-day in the Gregorian calendar; the campaign
-// whose date comes next leads. Left: the piece as a still life. Right: a
-// close-up of its weave. Both swap for campaign photography in Phase 4.
-const CAMPAIGNS = [
-  { from: "01-07", eyebrow: "The Genna edit", title: <>Gather for <em>Genna</em></>, primary: { label: "Shop the edit", href: "/collections/holiday" }, secondary: { label: "Design your own", href: "/design" }, piece: "axum-tibeb-kemis", c: 0, bgL: "#A79B8B", bgR: "#7d7266" },
-  { from: "01-19", eyebrow: "Timkat", title: <>White for <em>Timkat</em></>, primary: { label: "Shop Timkat", href: "/looks/timkat-morning" }, secondary: { label: "Netela", href: "/collections/accessories" }, piece: "gondar-everyday-kemis", c: 0, bgL: "#8E9AA0", bgR: "#6d787e" },
-  { from: "02-01", eyebrow: "Wedding season", title: <>Made for <em>the melse</em></>, primary: { label: "Shop wedding", href: "/collections/wedding" }, secondary: { label: "Design your own", href: "/design" }, piece: "lalibela-menen-dress", c: 0, bgL: "#A48E82", bgR: "#7a645a" },
-  { from: "09-11", eyebrow: "Enkutatash · Meskel", title: <>A new year <em>in bloom</em></>, primary: { label: "Shop holiday", href: "/collections/holiday" }, secondary: { label: "Family looks", href: "/looks/meskel-family" }, piece: "meskel-daisy-dress", c: 0, bgL: "#A69878", bgR: "#7c6f55" },
+// whose date comes next leads. Two photos side by side (one on phones).
+const CAMPAIGNS: { from: string; eyebrow: string; title: React.ReactNode; primary: { label: string; href: string }; secondary: { label: string; href: string }; photos: [PhotoKey, PhotoKey] }[] = [
+  { from: "01-07", eyebrow: "The Genna edit", title: <>Gather for <em>Genna</em></>, primary: { label: "Shop the edit", href: "/collections/holiday" }, secondary: { label: "Design your own", href: "/design" }, photos: ["taupe", "charcoal"] },
+  { from: "01-19", eyebrow: "Timkat", title: <>White for <em>Timkat</em></>, primary: { label: "Shop Timkat", href: "/looks/timkat-morning" }, secondary: { label: "Netela", href: "/collections/accessories" }, photos: ["whiteKemis", "whiteGabi"] },
+  { from: "02-01", eyebrow: "Wedding season", title: <>Made for <em>the melse</em></>, primary: { label: "Shop wedding", href: "/collections/wedding" }, secondary: { label: "Design your own", href: "/design" }, photos: ["charcoal", "whiteKemis"] },
+  { from: "09-11", eyebrow: "Enkutatash · Meskel", title: <>A new year <em>in bloom</em></>, primary: { label: "Shop holiday", href: "/collections/holiday" }, secondary: { label: "Family looks", href: "/looks/meskel-family" }, photos: ["taupe", "whiteGabi"] },
 ];
 
 function ordered(today = new Date()) {
@@ -25,24 +24,41 @@ function ordered(today = new Date()) {
 export default function Hero() {
   const [slides, setSlides] = useState(() => ordered(new Date(2026, 11, 14)));
   const [i, setI] = useState(0);
+  // Slides whose photos may load: the first at once, each next one shortly before it shows.
+  const [loaded, setLoaded] = useState<number[]>([0]);
+  // Rotation waits while the visitor points at or tabs into the hero, and is off
+  // for anyone who asks their device to reduce motion. Each slide gets its full 8 s.
+  const [paused, setPaused] = useState(false);
   useEffect(() => setSlides(ordered()), []);
   useEffect(() => {
-    const t = setInterval(() => setI((x) => (x + 1) % slides.length), 8000);
-    return () => clearInterval(t);
-  }, [slides.length]);
+    if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const t = setTimeout(() => setI((x) => (x + 1) % slides.length), 8000);
+    return () => clearTimeout(t);
+  }, [i, paused, slides.length]);
+  useEffect(() => {
+    const next = (i + 1) % slides.length;
+    setLoaded((l) => (l.includes(i) ? l : [...l, i]));
+    const t = setTimeout(() => setLoaded((l) => (l.includes(next) ? l : [...l, next])), 2500);
+    return () => clearTimeout(t);
+  }, [i, slides.length]);
   const s = slides[i];
-  const p = getProduct(s.piece)!;
-  const c = p.colours[s.c] ?? p.colours[0];
 
   return (
-    <section className="hero-full" aria-roledescription="carousel" aria-label="Campaigns">
-      <div className="art" key={`l${s.from}`}>
-        <ProductArt garment={p.garment} fabric={c.hex} band={c.band} backdrop={s.bgL} scale={0.74} label={p.name} />
+    <section className="hero-full" aria-roledescription="carousel" aria-label="Campaigns" data-fab-clear
+      onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)} onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setPaused(false); }}>
+      <div className="hero-photos">
+        {slides.map((x, j) => (
+          <div key={x.from} className={`hero-slide${j === i ? " on" : ""}`} aria-hidden={j !== i}>
+            {loaded.includes(j) && x.photos.map((k, n) => (
+              <div className="art" key={k}>
+                <Photo name={k} sizes="(max-width: 900px) 100vw, 50vw" priority={j === 0 && n === 0} />
+              </div>
+            ))}
+          </div>
+        ))}
       </div>
-      <div className="art" key={`r${s.from}`}>
-        <ProductArt garment={p.garment} fabric={c.hex} band={c.band} view="detail" label={`Close-up of the woven tibeb on the ${p.name}`} />
-      </div>
-      <div className="hero-caption">
+      <div className="hero-caption" key={s.from}>
         <span className="eyebrow">{s.eyebrow}</span>
         <h1>{s.title}</h1>
         <div className="cta-row">

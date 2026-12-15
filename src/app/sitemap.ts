@@ -1,8 +1,9 @@
 import type { MetadataRoute } from "next";
 import { collections, crafts, looks, products } from "@/lib/catalog";
+import { SITE_URL } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const site = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+  const site = SITE_URL;
   const paths = [
     "", "/about", "/story", "/design", "/track", "/looks", "/gifts", "/size-guide", "/shipping-returns", "/faq", "/contact", "/appointments",
     ...collections.map((c) => `/collections/${c.slug}`),

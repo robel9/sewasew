@@ -46,6 +46,25 @@ Accounts, orders and custom designs are stored in the visitor's browser (`localS
 
 The motto ("You dream it. We weave it.") and brand lines live in `src/lib/brand.ts`.
 
+## Photos
+
+The brand photos live in `src/assets/photos/` (WebP, converted from the originals Sewasew sent; small originals were enlarged 2x so they stay sharp on large screens). `src/lib/photos.ts` names each photo, gives it alt text and a focus point, and lists the close-ups, collection headers and craft pictures. `src/components/Photo.tsx` shows a photo with Next.js image optimisation.
+
+| File | Used on |
+|------|---------|
+| `taupe-tibeb-dress` | Home hero, About hero, Women collection, sign-in, embroidery close-up |
+| `charcoal-tibeb-dress` | Home hero, Holidays tile and collection, About motto, tibeb close-up and page |
+| `white-embroidered-kemis` | Home hero, Women tile, About hero, New in, netela craft, neckline close-up |
+| `white-gabi-crosses` | Home hero, Church tile, Netela & accessories collection |
+| `wedding-couple` | Wedding tile and collection, made-to-measure page, Women menu |
+| `tibeb-jacket-family` | Men tile and collection |
+| `tibeb-bomber-sewasew`, `tibeb-hoodies` | Home "Tibeb, every day", Our story |
+| `hand-spinning-cotton`, `cotton-gabi-water-jar`, `cotton-gabi-herder`, `elder-shemma-gabi` | Our story, About, home story section, shemma craft |
+
+Before launch, confirm Sewasew may use each photo. `white-gabi-crosses` carries a photographer's watermark ("Sam Studio" with a phone number); ask the photographer for permission and a clean copy rather than cropping it out. The documentary photos (spinning, gabi, elder) are captioned as craft context, not as Sewasew's own artisans. Product cards still use the illustrated stand-ins until each product is photographed.
+
+The link preview image is `src/app/opengraph-image.jpg`.
+
 ## Where things live
 
 - `src/lib/catalog.ts` — placeholder products, looks, crafts, collections (swap for commerce engine)
@@ -56,4 +75,6 @@ The motto ("You dream it. We weave it.") and brand lines live in `src/lib/brand.
 - `src/lib/payments/` — swappable payment providers (Chapa, demo)
 - `src/lib/policies.ts` — FAQ, policy drafts and contact links; also grounds the chat assistant
 - `src/app/api/chat` — Gemini assistant; `src/app/api/checkout` — server-recomputed totals + payment start; `src/app/api/checkout/verify` — payment status by reference
-- `src/components/ProductArt.tsx` — illustrated stand-ins until product photography (Phase 4)
+- `src/components/ProductArt.tsx` — illustrated product stand-ins until each product is photographed (Phase 4)
+- `src/lib/photos.ts`, `src/components/Photo.tsx` — brand photography (see Photos)
+- `src/lib/site.ts` — the public site address (`NEXT_PUBLIC_SITE_URL`, or the Vercel production domain)
