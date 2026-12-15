@@ -45,7 +45,7 @@ export default function SignIn() {
         <div className="form-side">
           <div>
             <span className="eyebrow">Signed in</span>
-            <h1 style={{ fontSize: 40 }}>Hello, {user.name.split(" ")[0]}</h1>
+            <h1 className="h-lg">Hello, {user.name.split(" ")[0]}</h1>
             <p className="muted">You are signed in as {user.email} ({ROLE_LABEL[user.role]}).</p>
             <div style={{ display: "grid", gap: 10, marginTop: 24 }}>
               <Link href={next || "/account"} className="btn">Continue</Link>
@@ -68,7 +68,7 @@ export default function SignIn() {
             <button role="tab" aria-selected={mode === "in"} className={mode === "in" ? "on" : ""} onClick={() => { setMode("in"); setErr(""); }}>Sign in</button>
             <button role="tab" aria-selected={mode === "up"} className={mode === "up" ? "on" : ""} onClick={() => { setMode("up"); setErr(""); }}>Create account</button>
           </div>
-          <h1 style={{ fontSize: 40 }}>{mode === "in" ? "Welcome back" : "Create your account"}</h1>
+          <h1 className="h-lg">{mode === "in" ? "Welcome back" : "Create your account"}</h1>
           <p className="muted small" style={{ marginBottom: 28 }}>
             {mode === "in" ? "Sign in to see your orders, designs and wishlist." : "Keep your orders, designs, delivery tracking and wishlist in one place."}
           </p>

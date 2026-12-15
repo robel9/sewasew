@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Motto from "@/components/Motto";
 import Logo from "@/components/Logo";
 import { CONTACT } from "@/lib/policies";
 import { BRAND } from "@/lib/brand";
@@ -8,6 +9,7 @@ import { TelegramIcon, WhatsAppIcon } from "./Icons";
 export default function Footer() {
   return (
     <footer className="footer">
+      <div className="weave" aria-hidden />
       <Newsletter />
       <div className="container" style={{ paddingTop: 56 }}>
         <div className="footer-grid">
@@ -55,12 +57,14 @@ export default function Footer() {
           </div>
         </div>
         <div className="footer-logo"><Logo variant="full" alt="" lazy /></div>
-        <div className="footer-motto">{BRAND.motto}</div>
+        <div className="footer-motto"><Motto /></div>
         <div className="footer-bottom">
           <span>© {new Date().getFullYear()} Sewasew Design, {BRAND.city}. Prices shown in your chosen currency; you are charged in the currency confirmed at payment.</span>
           <div className="pay-chips"><span>Visa</span><span>Mastercard</span><span>PayPal</span><span>telebirr</span><span>CBE Birr</span><span>Chapa</span></div>
         </div>
       </div>
+      {/* The netela's fringe, along the foot of every page */}
+      <div className="fringe-row" aria-hidden />
     </footer>
   );
 }

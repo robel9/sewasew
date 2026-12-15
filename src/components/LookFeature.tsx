@@ -53,7 +53,7 @@ export default function LookFeature({ look, showTitle = true }: { look: Look; sh
       </div>
       <div className="look-panel">
         {showTitle && <div className="eyebrow">Shop the look</div>}
-        <h2 style={{ fontSize: 30, margin: "6px 0 2px" }}>{look.title}</h2>
+        <h2 className="h-md" style={{ margin: "6px 0 2px" }}>{look.title}</h2>
         <p className="muted small">{look.subtitle}. Buy the outfit together and save {Math.round(look.bundleDiscount * 100)}%.</p>
         <div>
           {items.map((p, i) => (

@@ -77,7 +77,27 @@ Sewasew's logo (`src/assets/brand/sewasew-logo-original.png`) is redrawn as vect
 
 The files are in `src/assets/brand/` (used by `src/components/Logo.tsx`) and copied to `public/brand/` for anyone who needs a link, along with a 1000px PNG: `/brand/sewasew-logo.svg`, `/brand/sewasew-logo.png`, `/brand/sewasew-lockup.svg`, `/brand/sewasew-symbol.svg`. The tab icons are `src/app/icon.svg` (brighter in dark mode), `src/app/favicon.ico` and `src/app/apple-icon.png` (iPhone home screen). The symbol was rebuilt from straight lines and the wordmark traced from the logo image; "DESIGN" is set in Lato Light, which matches the original. If Sewasew has the designer's vector file (AI, EPS, SVG or PDF), replace these with it.
 
-Colours: crimson `#b71f4f` (`--brand`), crossbar `#8a2246` (`--brand-deep`), DESIGN grey `#9b9b9b`. The crimson is kept for the logo; the interface stays black and off-white.
+Colours: crimson `#b71f4f` (`--brand`), crossbar `#8a2246` (`--brand-deep`), DESIGN grey `#9b9b9b`.
+
+## Look and type
+
+The design is taken from the logo rather than from a template:
+
+- **Type.** Headings, menus, buttons, labels and prices use **Sewasew**, a font drawn from the logo's own letters (the E without a stem, the open A, the split W). Reading text uses **Lato**, the face of "DESIGN" in the logo, because long paragraphs in wide capitals are hard to read. Amharic uses Noto Sans Ethiopic.
+- **Colour.** Cotton white pages, warm ink text, and the logo's crimson for every action (buttons, links, the announcement bar, selected states).
+- **Shape.** The 45° cut at the top of the netela symbol is on buttons and photographs. The netela's fringe marks section labels and active menu items, and runs along the foot of every page.
+- **Pattern.** A woven tibeb band (`.weave`) sits between the hero photo and its words, above the newsletter, and at the top of the phone menu.
+
+The font files are `public/fonts/Sewasew-Regular.woff2` and `Sewasew-Medium.woff2` (about 6 KB each). They are built by `scripts/build-font.py`, which has the letter drawings, spacing and kerning:
+
+```
+pip install shapely fonttools brotli
+python3 scripts/build-font.py public/fonts
+```
+
+The font has capitals only, like the logo (lowercase shows as capitals), plus figures and common punctuation. If the designer used a commercial font for the logo and Sewasew has a licence for it, it can replace this one: change the `@font-face` rules at the top of `src/app/globals.css`.
+
+The tokens (colours, cut size, fonts) are at the top of `src/app/globals.css`; `/style-guide` shows them.
 
 ## Where things live
 
@@ -92,4 +112,5 @@ Colours: crimson `#b71f4f` (`--brand`), crossbar `#8a2246` (`--brand-deep`), DES
 - `src/components/ProductArt.tsx` — illustrated product stand-ins until each product is photographed (Phase 4)
 - `src/lib/photos.ts`, `src/components/Photo.tsx` — brand photography (see Photos)
 - `src/assets/brand/`, `src/components/Logo.tsx` — the logo (see Logo)
+- `public/fonts/`, `scripts/build-font.py` — the Sewasew font (see Look and type)
 - `src/lib/site.ts` — the public site address (`NEXT_PUBLIC_SITE_URL`, or the Vercel production domain)

@@ -24,7 +24,7 @@ export default async function GiftsPage({ searchParams }: { searchParams: Promis
   return (
     <div className="container" style={{ paddingBottom: 72 }}>
       <nav className="crumbs"><Link href="/">Home</Link>/<span>Gifts</span></nav>
-      <h1 style={{ fontSize: 44 }}>Better gifts, handwoven</h1>
+      <h1 className="h-lg">Better gifts, handwoven</h1>
       <p className="muted" style={{ maxWidth: 600 }}>For family in Ethiopia or celebrations abroad. Add a gift message and handwoven-ribbon wrap in your bag, or send a gift card.</p>
       <div className="tabs" style={{ marginTop: 20 }}>
         {FOR.map((f) => (

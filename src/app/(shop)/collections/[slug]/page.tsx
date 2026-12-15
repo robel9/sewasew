@@ -23,7 +23,7 @@ export default async function CollectionPage({ params, searchParams }: { params:
   const photo = COLLECTION_PHOTO[slug];
   const head = (
     <div>
-      <h1 style={{ fontSize: 44 }}>{c.title}</h1>
+      <h1 className="h-lg">{c.title}</h1>
       <p className="muted" style={{ maxWidth: 560 }}>{c.blurb}</p>
     </div>
   );

@@ -4,14 +4,15 @@ import { useEffect, useState } from "react";
 import type { PhotoKey } from "@/lib/photos";
 import Photo from "./Photo";
 
-// Full-bleed campaign, following the Ethiopian calendar (proposal: Brand
-// storytelling). `from` is month-day in the Gregorian calendar; the campaign
-// whose date comes next leads. Two photos side by side (one on phones).
-const CAMPAIGNS: { from: string; eyebrow: string; title: React.ReactNode; primary: { label: string; href: string }; secondary: { label: string; href: string }; photos: [PhotoKey, PhotoKey] }[] = [
-  { from: "01-07", eyebrow: "The Genna edit", title: <>Gather for <em>Genna</em></>, primary: { label: "Shop the edit", href: "/collections/holiday" }, secondary: { label: "Design your own", href: "/design" }, photos: ["taupe", "charcoal"] },
-  { from: "01-19", eyebrow: "Timkat", title: <>White for <em>Timkat</em></>, primary: { label: "Shop Timkat", href: "/looks/timkat-morning" }, secondary: { label: "Netela", href: "/collections/accessories" }, photos: ["whiteKemis", "whiteGabi"] },
-  { from: "02-01", eyebrow: "Wedding season", title: <>Made for <em>the melse</em></>, primary: { label: "Shop wedding", href: "/collections/wedding" }, secondary: { label: "Design your own", href: "/design" }, photos: ["charcoal", "whiteKemis"] },
-  { from: "09-11", eyebrow: "Enkutatash · Meskel", title: <>A new year <em>in bloom</em></>, primary: { label: "Shop holiday", href: "/collections/holiday" }, secondary: { label: "Family looks", href: "/looks/meskel-family" }, photos: ["taupe", "whiteGabi"] },
+// Campaigns follow the Ethiopian calendar (proposal: Brand storytelling).
+// `from` is month-day in the Gregorian calendar; the campaign whose date comes
+// next leads. The words sit on a cotton panel beside the photos, never on them,
+// with a woven tibeb strip between the two (one photo on phones).
+const CAMPAIGNS: { from: string; eyebrow: string; title: React.ReactNode; sub: string; primary: { label: string; href: string }; secondary: { label: string; href: string }; photos: [PhotoKey, PhotoKey] }[] = [
+  { from: "01-07", eyebrow: "The Genna edit", title: <>Gather for <em>Genna</em></>, sub: "Handwoven kemis and family looks for Ethiopian Christmas, shipped worldwide.", primary: { label: "Shop the edit", href: "/collections/holiday" }, secondary: { label: "Design your own", href: "/design" }, photos: ["taupe", "charcoal"] },
+  { from: "01-19", eyebrow: "Timkat", title: <>White for <em>Timkat</em></>, sub: "White cotton, fine tibeb and the netela, for Epiphany morning.", primary: { label: "Shop Timkat", href: "/looks/timkat-morning" }, secondary: { label: "Netela", href: "/collections/accessories" }, photos: ["whiteKemis", "whiteGabi"] },
+  { from: "02-01", eyebrow: "Wedding season", title: <>Made for <em>the melse</em></>, sub: "Made to measure for the couple and the whole wedding party.", primary: { label: "Shop wedding", href: "/collections/wedding" }, secondary: { label: "Design your own", href: "/design" }, photos: ["charcoal", "whiteKemis"] },
+  { from: "09-11", eyebrow: "Enkutatash · Meskel", title: <>A new year <em>in bloom</em></>, sub: "Bright tibeb for the new year and Meskel, for the whole family.", primary: { label: "Shop holiday", href: "/collections/holiday" }, secondary: { label: "Family looks", href: "/looks/meskel-family" }, photos: ["taupe", "whiteGabi"] },
 ];
 
 function ordered(today = new Date()) {
@@ -47,28 +48,35 @@ export default function Hero() {
     <section className="hero-full" aria-roledescription="carousel" aria-label="Campaigns" data-fab-clear
       onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)} onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setPaused(false); }}>
+      <div className="hero-side">
+        <div className="hero-caption" key={s.from}>
+          <span className="eyebrow">{s.eyebrow}</span>
+          <h1>{s.title}</h1>
+          <p className="hero-sub">{s.sub}</p>
+          <div className="cta-row">
+            <Link href={s.primary.href} className="btn">{s.primary.label}</Link>
+            <Link href={s.secondary.href} className="link">{s.secondary.label}</Link>
+          </div>
+        </div>
+        <div className="hero-nav">
+          <span className="hero-count" aria-hidden>{String(i + 1).padStart(2, "0")} / {String(slides.length).padStart(2, "0")}</span>
+          <div className="hero-dots" role="tablist" aria-label="Choose a campaign">
+            {slides.map((x, j) => (
+              <button key={x.from} role="tab" aria-selected={i === j} aria-label={x.eyebrow} className={i === j ? "on" : ""} onClick={() => setI(j)} />
+            ))}
+          </div>
+        </div>
+      </div>
+      <div className="weave weave-v" aria-hidden />
       <div className="hero-photos">
         {slides.map((x, j) => (
           <div key={x.from} className={`hero-slide${j === i ? " on" : ""}`} aria-hidden={j !== i}>
             {loaded.includes(j) && x.photos.map((k, n) => (
               <div className="art" key={k}>
-                <Photo name={k} sizes="(max-width: 900px) 100vw, 50vw" priority={j === 0 && n === 0} />
+                <Photo name={k} sizes="(max-width: 900px) 100vw, 32vw" priority={j === 0 && n === 0} />
               </div>
             ))}
           </div>
-        ))}
-      </div>
-      <div className="hero-caption" key={s.from}>
-        <span className="eyebrow">{s.eyebrow}</span>
-        <h1>{s.title}</h1>
-        <div className="cta-row">
-          <Link href={s.primary.href} className="btn btn-light">{s.primary.label}</Link>
-          <Link href={s.secondary.href} className="btn btn-ghost">{s.secondary.label}</Link>
-        </div>
-      </div>
-      <div className="hero-dots" role="tablist">
-        {slides.map((x, j) => (
-          <button key={x.from} role="tab" aria-selected={i === j} aria-label={x.eyebrow} className={i === j ? "on" : ""} onClick={() => setI(j)} />
         ))}
       </div>
     </section>

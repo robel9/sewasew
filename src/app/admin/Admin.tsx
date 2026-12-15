@@ -33,7 +33,7 @@ export default function Admin() {
     return (
       <main className="empty container">
         <div className="logo" style={{ marginBottom: 28 }}><Logo /><small>Admin</small></div>
-        <h1 style={{ fontSize: 36 }}>Please sign in</h1>
+        <h1 className="h-lg">Please sign in</h1>
         <p>The admin dashboard is for Sewasew staff.</p>
         <Link href="/sign-in?next=/admin" className="btn">Sign in</Link>
       </main>
@@ -43,7 +43,7 @@ export default function Admin() {
     return (
       <main className="empty container">
         <div className="logo" style={{ marginBottom: 28 }}><Logo /><small>Admin</small></div>
-        <h1 style={{ fontSize: 36 }}>No access</h1>
+        <h1 className="h-lg">No access</h1>
         <p>{user.email} is a customer account. Ask a super admin to give you the admin role.</p>
         <Link href="/account" className="btn btn-outline">My account</Link>
       </main>

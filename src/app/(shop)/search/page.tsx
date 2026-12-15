@@ -12,7 +12,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
         <input className="input" name="q" defaultValue={q} placeholder="Search kemis, netela, wedding…" aria-label="Search" autoFocus={!q} />
         <button className="btn">Search</button>
       </form>
-      {q && <h1 style={{ fontSize: 34, marginTop: 28 }}>{items.length} {items.length === 1 ? "result" : "results"} for “{q}”</h1>}
+      {q && <h1 className="h-lg" style={{ marginTop: 28 }}>{items.length} {items.length === 1 ? "result" : "results"} for “{q}”</h1>}
       {q && items.length > 0 && <CollectionView key={q} items={items} showTiles={false} promo={false} />}
       {q && items.length === 0 && <p className="muted">Nothing matched. Try “kemis”, “shirt”, “netela” or ask our assistant.</p>}
     </div>

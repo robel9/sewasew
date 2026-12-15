@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Motto from "@/components/Motto";
 import ProductArt from "@/components/ProductArt";
 import CraftCarousel from "@/components/CraftCarousel";
 import Photo from "@/components/Photo";
@@ -36,7 +37,7 @@ export default function StoryPage() {
           <div className="chapter has-photo" key={c.n}>
             <div className="n">{c.n}</div>
             <div>
-              <h2 style={{ fontSize: 32 }}>{c.title}</h2>
+              <h2 className="h-md">{c.title}</h2>
               <p className="lede" style={{ maxWidth: 680 }}>{c.text}</p>
             </div>
             <figure style={{ margin: 0 }}>
@@ -73,7 +74,7 @@ export default function StoryPage() {
 
       <section className="motto-band">
         <span className="eyebrow">Wear the story</span>
-        <h2 className="motto">{BRAND.motto}</h2>
+        <h2 className="motto"><Motto /></h2>
         <div className="cta-row" style={{ justifyContent: "center" }}>
           <Link href="/collections/all" className="btn">Shop all</Link>
           <Link href="/design" className="btn btn-outline">Design your own</Link>

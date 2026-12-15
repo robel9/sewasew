@@ -114,7 +114,7 @@ export default function Builder() {
         {sent ? (
           <div>
             <span className="eyebrow" style={{ color: "var(--green)" }}>Design received</span>
-            <h1 style={{ fontSize: 44 }}>Thank you, {sent.name.split(" ")[0]}.</h1>
+            <h1 className="h-lg">Thank you, {sent.name.split(" ")[0]}.</h1>
             <p className="lede">Your design <b>{sent.number}</b> is with our atelier. We will reply with a quote by {sent.contactVia === "email" ? "email" : sent.contactVia === "whatsapp" ? "WhatsApp" : "Telegram"}. Nothing is made until you accept it.</p>
             <div className="notice" style={{ margin: "20px 0" }}>
               To reach our team straight away, send your design on WhatsApp or Telegram. The details are written for you.
@@ -148,7 +148,7 @@ export default function Builder() {
         ) : (
           <>
             <span className="eyebrow">Design your own · {BRAND.motto}</span>
-            <h1 style={{ fontSize: 44 }}>{["Choose your garment", "Choose your fabric", "Weave your tibeb", "Finishing details", "Your measurements", "Review & send"][step]}</h1>
+            <h1 className="h-lg">{["Choose your garment", "Choose your fabric", "Weave your tibeb", "Finishing details", "Your measurements", "Review & send"][step]}</h1>
             <nav className="tabs-line" aria-label="Design steps" style={{ marginTop: 20 }}>
               {STEPS.map((s, i) => (
                 <button key={s} className={step === i ? "on" : ""} aria-current={step === i ? "step" : undefined} onClick={() => goTo(i)}>{i + 1}. {s}</button>

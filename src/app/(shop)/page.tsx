@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Motto from "@/components/Motto";
 import Hero from "@/components/Hero";
 import ProductCard from "@/components/ProductCard";
 import LookFeature from "@/components/LookFeature";
@@ -26,7 +27,7 @@ export default function Home() {
 
       <section className="motto-band">
         <span className="eyebrow">Sewasew Design · {BRAND.city}</span>
-        <h2 className="motto">{BRAND.motto}</h2>
+        <h2 className="motto"><Motto /></h2>
         <p>{BRAND.mottoSub}</p>
         <div className="cta-row" style={{ justifyContent: "center" }}>
           <Link href="/design" className="btn">Design your own</Link>
@@ -157,7 +158,7 @@ export default function Home() {
             <p className="small muted">Chat on WhatsApp or Telegram, or ask our assistant in English, Amharic or Afaan Oromoo.</p>
           </div>
           <div>
-            <span style={{ fontFamily: "var(--font-serif)", fontSize: 22, lineHeight: 1 }}>30</span>
+            <span className="value-num" aria-hidden>30</span>
             <h3 style={{ marginTop: 14 }}>Day returns</h3>
             <p className="small muted">Unworn pieces back within 30 days. <Link href="/shipping-returns" className="u">Details</Link>.</p>
           </div>
