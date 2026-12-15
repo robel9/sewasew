@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import Logo from "@/components/Logo";
 import { useRouter, usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useStore } from "@/lib/store";
@@ -112,7 +113,7 @@ export default function Header() {
               <button className="icon-btn mobile-only" aria-label="Search" onClick={() => setSearch((s) => !s)}><SearchIcon /></button>
             </div>
             <Link href="/" className="logo" aria-label="Sewasew Design home">
-              Sewasew<small>Design · Addis Ababa</small>
+              <Logo alt="" />
             </Link>
             <div className="tools">
               <select className="currency desktop-only" value={currency} onChange={(e) => setCurrency(e.target.value as CurrencyCode)} aria-label="Currency">
@@ -238,7 +239,7 @@ export default function Header() {
           <div className="overlay" onClick={() => setMobile(false)} />
           <nav className="mobile-nav" aria-label="Mobile">
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 18 }}>
-              <span className="logo" style={{ fontSize: 20 }}>Sewasew</span>
+              <Link href="/" className="logo" aria-label="Sewasew Design home" onClick={() => setMobile(false)}><Logo alt="" /></Link>
               <button className="icon-btn" aria-label="Close menu" onClick={() => setMobile(false)}><CloseIcon /></button>
             </div>
             {MENUS.map((m) => (<Link key={m.label} href={m.href}>{m.label}</Link>))}

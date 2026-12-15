@@ -12,6 +12,9 @@ export const metadata: Metadata = {
 };
 export const viewport: Viewport = { themeColor: "#fbfaf8", width: "device-width", initialScale: 1 };
 
+// Tells search engines which logo and name belong to the site.
+const ORG = { "@context": "https://schema.org", "@type": "Organization", name: "Sewasew Design", url: site, logo: `${site}/brand/sewasew-logo.png` };
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
@@ -22,6 +25,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600;700&family=Noto+Sans+Ethiopic:wght@400;600&display=swap" />
       </head>
       <body>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ORG) }} />
         <AuthProvider><StoreProvider>{children}</StoreProvider></AuthProvider>
       </body>
     </html>

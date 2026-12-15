@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Logo from "@/components/Logo";
 import { CONTACT } from "@/lib/policies";
 import { BRAND } from "@/lib/brand";
 import Newsletter from "./Newsletter";
@@ -53,7 +54,7 @@ export default function Footer() {
             <Link href="/legal/terms">Terms</Link>
           </div>
         </div>
-        <div className="footer-word" aria-hidden>Sewasew</div>
+        <div className="footer-logo"><Logo variant="full" alt="" lazy /></div>
         <div className="footer-motto">{BRAND.motto}</div>
         <div className="footer-bottom">
           <span>© {new Date().getFullYear()} Sewasew Design, {BRAND.city}. Prices shown in your chosen currency; you are charged in the currency confirmed at payment.</span>

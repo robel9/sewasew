@@ -63,7 +63,21 @@ The brand photos live in `src/assets/photos/` (WebP, converted from the original
 
 Before launch, confirm Sewasew may use each photo. `white-gabi-crosses` carries a photographer's watermark ("Sam Studio" with a phone number); ask the photographer for permission and a clean copy rather than cropping it out. The documentary photos (spinning, gabi, elder) are captioned as craft context, not as Sewasew's own artisans. Product cards still use the illustrated stand-ins until each product is photographed.
 
-The link preview image is `src/app/opengraph-image.jpg`.
+The link preview image is `src/app/opengraph-image.jpg` (the logo between two photos).
+
+## Logo
+
+Sewasew's logo (`src/assets/brand/sewasew-logo-original.png`) is redrawn as vector files so it stays sharp at any size:
+
+| File | What | Used on |
+|------|------|---------|
+| `sewasew-logo.svg` | The full logo as drawn: netela symbol, SEWASEW, DESIGN | Footer, link preview, style guide |
+| `sewasew-lockup.svg` | The same parts side by side | Header, phone menu, admin |
+| `sewasew-symbol.svg` | The netela symbol alone | Style guide; the tab icons use it too |
+
+The files are in `src/assets/brand/` (used by `src/components/Logo.tsx`) and copied to `public/brand/` for anyone who needs a link, along with a 1000px PNG: `/brand/sewasew-logo.svg`, `/brand/sewasew-logo.png`, `/brand/sewasew-lockup.svg`, `/brand/sewasew-symbol.svg`. The tab icons are `src/app/icon.svg` (brighter in dark mode), `src/app/favicon.ico` and `src/app/apple-icon.png` (iPhone home screen). The symbol was rebuilt from straight lines and the wordmark traced from the logo image; "DESIGN" is set in Lato Light, which matches the original. If Sewasew has the designer's vector file (AI, EPS, SVG or PDF), replace these with it.
+
+Colours: crimson `#b71f4f` (`--brand`), crossbar `#8a2246` (`--brand-deep`), DESIGN grey `#9b9b9b`. The crimson is kept for the logo; the interface stays black and off-white.
 
 ## Where things live
 
@@ -77,4 +91,5 @@ The link preview image is `src/app/opengraph-image.jpg`.
 - `src/app/api/chat` — Gemini assistant; `src/app/api/checkout` — server-recomputed totals + payment start; `src/app/api/checkout/verify` — payment status by reference
 - `src/components/ProductArt.tsx` — illustrated product stand-ins until each product is photographed (Phase 4)
 - `src/lib/photos.ts`, `src/components/Photo.tsx` — brand photography (see Photos)
+- `src/assets/brand/`, `src/components/Logo.tsx` — the logo (see Logo)
 - `src/lib/site.ts` — the public site address (`NEXT_PUBLIC_SITE_URL`, or the Vercel production domain)

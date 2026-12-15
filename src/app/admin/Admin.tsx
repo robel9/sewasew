@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import Logo from "@/components/Logo";
 import { useEffect, useMemo, useState } from "react";
 import { useAuth } from "@/lib/auth";
 import { useStore } from "@/lib/store";
@@ -31,7 +32,7 @@ export default function Admin() {
   if (!user) {
     return (
       <main className="empty container">
-        <div className="logo" style={{ marginBottom: 28 }}>Sewasew<small>Admin</small></div>
+        <div className="logo" style={{ marginBottom: 28 }}><Logo /><small>Admin</small></div>
         <h1 style={{ fontSize: 36 }}>Please sign in</h1>
         <p>The admin dashboard is for Sewasew staff.</p>
         <Link href="/sign-in?next=/admin" className="btn">Sign in</Link>
@@ -41,7 +42,7 @@ export default function Admin() {
   if (!isAdmin) {
     return (
       <main className="empty container">
-        <div className="logo" style={{ marginBottom: 28 }}>Sewasew<small>Admin</small></div>
+        <div className="logo" style={{ marginBottom: 28 }}><Logo /><small>Admin</small></div>
         <h1 style={{ fontSize: 36 }}>No access</h1>
         <p>{user.email} is a customer account. Ask a super admin to give you the admin role.</p>
         <Link href="/account" className="btn btn-outline">My account</Link>
@@ -64,7 +65,7 @@ export default function Admin() {
   return (
     <div className="admin">
       <aside className="admin-side" aria-label="Admin sections">
-        <Link href="/" className="logo">Sewasew<small>{ROLE_LABEL[user.role]}</small></Link>
+        <Link href="/" className="logo"><Logo /><small>{ROLE_LABEL[user.role]}</small></Link>
         {NAV.filter((n) => !n.superOnly).map((n) => (
           <button key={n.id} className={section === n.id ? "on" : ""} aria-current={section === n.id ? "page" : undefined} onClick={() => setSection(n.id)}>
             {n.label}{n.count ? <span className="pill" style={{ marginLeft: 8 }}>{n.count}</span> : null}
